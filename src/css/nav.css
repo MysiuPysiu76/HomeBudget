@@ -1,0 +1,34 @@
+
+nav {
+    margin: 10px;
+    border-radius: 15px;
+    padding: 20px;
+    justify-content: space-between;
+    display: flex;
+    background-color: #64766A;
+}
+
+nav > div {
+    width: 300px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+nav .home {
+    color: yellowgreen;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+nav .budget {
+    color: orange;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+nav span {
+    font-size: 20px;
+    margin-left: 10px;
+}

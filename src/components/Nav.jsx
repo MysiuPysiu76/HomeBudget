@@ -1,4 +1,5 @@
 
+import '../css/nav.css'
 import { MdSavings } from "react-icons/md";
 import LinkButton from "./LinkButton.jsx";
 

@@ -1,0 +1,70 @@
+
+footer {
+    background-color: #2d3e4e;
+    padding: 20px 25px;
+    margin: 10px;
+    display: flex;
+    border-radius: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+footer .top, footer .bottom {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+}
+
+footer .top {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    margin-bottom: -10px;
+}
+
+footer .center {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+footer a, footer p {
+    color: #f4f2f3;
+    margin: 5px;
+    display: flex;
+}
+
+footer .bottom {
+    padding: 20px 5px 10px 5px;
+}
+
+footer #year {
+    margin: 0 3px 0 3px;
+}
+
+footer div div {
+    padding: 5px 10px 30px 10px;
+    height: 100%;
+}
+
+footer hr {
+   background-color: #f4f2f3; 
+   width: 60%;
+   max-height: 1px;
+}
+
+footer .title {
+    font-size: 19px;
+    font-family: 'Poppins', sans-serif;
+}
+
+footer a {
+    margin: 7px 5px 8px 10px;
+    text-decoration: none;
+    color: #c2c2c2;
+}
+
+footer p.header {
+    font-size: 17px;
+    text-transform: uppercase;
+}
