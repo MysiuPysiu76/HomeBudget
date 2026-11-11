@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
+import MainPage from './components/pages/MainPage'
 
 export default function App() {
   const [count, setCount] = useState(0)
@@ -11,7 +12,7 @@ export default function App() {
       <main>
         <Nav/>
         <div className="content">
-          <p>it works!</p>
+          <MainPage/>
         </div>
       </main>
       <Footer/>

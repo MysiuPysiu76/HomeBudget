@@ -1,6 +1,5 @@
 
 import '../css/footer.css'
-import { MdSavings } from "react-icons/md";
 
 export default function Footer() {
     return (
@@ -9,6 +8,7 @@ export default function Footer() {
                 <div className="top">
                     <div className="right">
                         <p className="title">HomeBudget</p>
+                        <p>Educational project </p>
                     </div>
                     <div className="center">
                         <p className="header">Usefull documents</p>
