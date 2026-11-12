@@ -1,9 +1,9 @@
 
-import { useState } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import MainPage from './components/pages/MainPage'
 import LoginPage from './components/pages/LoginPage'
+import RegisterPage from './components/pages/RegisterPage'
 import { Routes, Route } from 'react-router-dom'
 
 export default function App() {
@@ -15,6 +15,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<MainPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
           </Routes>
         </div>
       </main>
