@@ -6,7 +6,22 @@
 - MySQL server
 
 ## Database setup
-From the project root, import the schema into MySQL:
 ```bash
-mysql -u root -p < db.sql
+sudo mysql < db.sql
+```
+
+### To generate a new session secret:
+```bash
+openssl rand -hex 32
+```
+
+## Start frontend and backend together
+### Install packages:
+```bash
+./install.sh
+```
+
+### Run:
+```bash
+./start.sh
 ```
