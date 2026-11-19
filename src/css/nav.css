@@ -36,3 +36,13 @@ nav span {
     font-size: 20px;
     margin-left: 10px;
 }
+
+nav span a {
+    text-decoration: none;
+}
+
+@media (max-width: 500px) {
+    nav .logout-btn {
+        display: none;
+    }
+}

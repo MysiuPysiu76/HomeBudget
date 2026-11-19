@@ -14,14 +14,16 @@ export default function Nav() {
                 <div className="right">
                     <MdSavings color="#f4f2f3" size={30}/>
                     <span>
-                        <p className="home">Home</p>
-                        <p className="budget">Budget</p>
+                        <a href="/" className='flex'>
+                            <p className="home">Home</p>
+                            <p className="budget">Budget</p>
+                        </a>
                     </span>
                 </div>
                 <div className="left">
                     {user ? (<>
                             <LinkButton link="/dashboard" text="panel"/>
-                            <button className="link link-button" onClick={logout}>Log out</button>
+                            <button className="link link-button logout-btn" onClick={logout}>Log out</button>
                         </>
                     ) : (
                         <LinkButton link="/login" text="log in"/>
