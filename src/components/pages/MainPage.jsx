@@ -1,5 +1,6 @@
 
 import Post from "../Post";
+import '../../css/main.css'
 import MainDecorationPane from "../MainDecorationPane";
 import savingsImage from "../../assets/home-budget-savings.jpeg";
 import { MdArrowDownward, MdAccountBalance, MdTag, MdQueryStats, MdDownload, MdRepeat, MdTrackChanges } from "react-icons/md";
