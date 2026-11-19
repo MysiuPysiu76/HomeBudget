@@ -17,9 +17,9 @@ export default function Footer() {
                     </div>
                     <div className="left">
                         <p className="header">Our social media</p>
-                        <a href="">Twitter</a>
-                        <a href="">Instagram</a>
-                        <a href="">Facebook</a>
+                        <a href="https://x.com">Twitter</a>
+                        <a href="https://instagram.com">Instagram</a>
+                        <a href="https://facebook.com">Facebook</a>
                     </div>
                 </div>
                 <hr/>
