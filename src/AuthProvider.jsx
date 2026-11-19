@@ -19,6 +19,17 @@ export function AuthProvider({ children }) {
       });
   }, []);
 
+  async function logout() {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } finally {
+      setUser(null);
+    }
+  }
+
   return (
     <AuthContext.Provider value={{ user, setUser, loading, logout }}>
       {children}

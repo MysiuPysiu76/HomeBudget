@@ -2,8 +2,12 @@
 import '../css/nav.css'
 import { MdSavings } from "react-icons/md";
 import LinkButton from "./LinkButton.jsx";
+import { useContext } from 'react';
+import { AuthContext } from '../AuthContext.js';
 
 export default function Nav() {
+    const { user, logout } = useContext(AuthContext);
+
     return (
         <>
             <nav>
@@ -15,7 +19,12 @@ export default function Nav() {
                     </span>
                 </div>
                 <div className="left">
-                    <LinkButton link="/login" text="log in"/>
+                    {user ? (<>
+                            <button className="nav-logout" onClick={logout}>Log out</button>
+                        </>
+                    ) : (
+                        <LinkButton link="/login" text="log in"/>
+                    )}
                 </div>
             </nav>
         </>

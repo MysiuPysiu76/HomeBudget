@@ -102,6 +102,13 @@ app.get('/api/auth/me', requireLogin, async (req, res, next) => {
   }
 });
 
+app.post('/api/auth/logout', (req, res, next) => {
+  req.session.destroy((error) => {
+    if (error) return next(error);
+    res.clearCookie('homebudget.sid');
+    res.sendStatus(204);
+  });
+});
 
 app.use((error, req, res, next) => {
   console.error(error);

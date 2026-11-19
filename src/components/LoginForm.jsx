@@ -51,7 +51,7 @@ export default function LoginForm({ onError }) {
         value={password}
         onChange={(event) => setPassword(event.target.value)}
         required />
-      <Button text="Log in" type="submit" disabled={submitting} />
+      <Button text="Log in" type="submit" />
     </form>
   );
 }
