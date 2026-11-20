@@ -22,7 +22,9 @@ html, body, #root, main, .content {
 }
 
 .content {
-    height: 100%;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
 
 .text-light {
@@ -32,7 +34,8 @@ html, body, #root, main, .content {
 main {
     min-height: 100vh;
     width: 100%;
-    display: flow-root;
+    display: flex;
+    flex-direction: column;
 }
 
 span {
@@ -88,4 +91,12 @@ span {
 
 .h-100 {
     height: 100%;
+}
+
+.column {
+    flex-direction: column;
+}
+
+.no-select {
+    user-select: none;
 }

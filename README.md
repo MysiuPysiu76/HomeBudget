@@ -1,5 +1,5 @@
 # HomeBudget
- HomeBudget is simple managinga app for your home budget, track income and expenses.
+ HomeBudget is managing app for your home budget, track income and expenses.
 
 - Backend is running at: 3000
 - Frontend is running at: 5173

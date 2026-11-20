@@ -6,17 +6,19 @@ import LoginPage from './components/pages/LoginPage';
 import RegisterPage from './components/pages/RegisterPage';
 import ErrorPage from './components/pages/ErrorPage';
 import { Routes, Route } from 'react-router-dom';
+import Dashboard from './components/pages/Dashboard';
 
 export default function App() {
   return (
     <>
       <main>
         <Nav/>
-        <div className="content h-100">
+        <div className="content">
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/" element={<MainPage />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="*" element={<ErrorPage />} />
           </Routes>
         </div>
