@@ -65,6 +65,10 @@ span {
     display: flex;
 }
 
+.grid {
+    display: grid;
+}
+
 .flex-row {
   flex-direction: row; 
 }
@@ -99,4 +103,12 @@ span {
 
 .no-select {
     user-select: none;
+}
+
+.space-beetwen-x {
+    justify-content: space-between;
+}
+
+.space-beetwen-y {
+    align-content: space-between;
 }

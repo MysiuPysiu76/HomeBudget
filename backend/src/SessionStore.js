@@ -59,17 +59,6 @@ class SessionStore extends session.Store {
       .catch(callback);
   }
 
-    getExpiresAt(sessionData) {
-      const cookie = sessionData?.cookie;
-
-      if (cookie?.expires) {
-        const parsed = Date.parse(cookie.expires);
-        if (!Number.isNaN(parsed)) return parsed;
-      }
-
-      const maxAge = cookie?.maxAge || this.defaultTtl;
-      return Date.now() + maxAge;
-  }
 }
 
 module.exports = SessionStore;

@@ -23,7 +23,7 @@ export default function Nav() {
                 <div className="left">
                     {user ? (<>
                             <LinkButton link="/dashboard" text="panel"/>
-                            <button className="link link-button logout-btn" onClick={logout}>Log out</button>
+                            <button className="link link-button logout-btn no-select" onClick={logout}>Log out</button>
                         </>
                     ) : (
                         <LinkButton link="/login" text="log in"/>

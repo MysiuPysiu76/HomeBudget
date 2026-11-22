@@ -1,7 +1,8 @@
 
-import { useContext } from 'react'
-import { MdDashboard, MdReceiptLong, MdCategory, MdSavings, MdSettings, MdPerson } from 'react-icons/md'
-import { AuthContext } from '../../AuthContext'
+import { useContext } from 'react';
+import { MdDashboard, MdReceiptLong, MdCategory, MdSavings, MdSettings, MdPerson } from 'react-icons/md';
+import { AuthContext } from '../../AuthContext';
+import '../../css/sidebar.css';
 
 export default function Sidebar() {
     const { user } = useContext(AuthContext);

@@ -35,11 +35,8 @@ app.use(session({
 
 function publicUser(user) {
   return {
-    id: String(user.id),
     name: user.name,
     lastname: user.lastname,
-    username: user.username,
-    email: user.email
   };
 }
 
@@ -72,7 +69,7 @@ function cleanString(value) {
 
 app.post('/api/auth/login', async (req, res, next) => {
   const body = req.body || {};
-  const identity = cleanString(body.identity || body.email).toLowerCase();
+  const identity = cleanString(body.identity).toLowerCase();
   const password = body.password;
 
   try {
@@ -92,7 +89,7 @@ app.post('/api/auth/login', async (req, res, next) => {
 
 app.get('/api/auth/me', requireLogin, async (req, res, next) => {
   try {
-    const [users] = await pool.execute('SELECT id, name, lastname, username, email FROM users WHERE id = ? LIMIT 1', [req.userId]);
+    const [users] = await pool.execute('SELECT name, lastname FROM users WHERE id = ? LIMIT 1', [req.userId]);
     if (!users[0]) {
       return req.session.destroy(() => res.status(401).json({ error: 'Session expired' }));
     }
@@ -108,6 +105,87 @@ app.post('/api/auth/logout', (req, res, next) => {
     res.clearCookie('homebudget.sid');
     res.sendStatus(204);
   });
+});
+
+app.get('/api/dashboard', requireLogin, async (req, res, next) => {
+  const month = req.query.month;
+  if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    return res.status(400).json({ error: 'Month must use YYYY-MM format' });
+  }
+
+  const [year, monthNumber] = month.split('-').map(Number);
+  const monthStart = `${month}-01`;
+  const nextMonthStart = new Date(Date.UTC(year, monthNumber, 1)).toISOString().slice(0, 10);
+  const previousMonth = new Date(Date.UTC(year, monthNumber - 2, 1))
+    .toISOString().slice(0, 10);
+  const sixMonthsStart = new Date(Date.UTC(year, monthNumber - 6, 1))
+    .toISOString().slice(0, 10);
+
+  try {
+    const [transactions] = await pool.execute(
+      `SELECT t.id, t.title, t.type, t.amount,
+        DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
+        DATE_FORMAT(t.transaction_date, '%Y-%m') AS month,
+        c.id AS category_id, c.name AS category, c.color
+       FROM transactions t
+       JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id
+       WHERE t.user_id = ? AND t.transaction_date >= ? AND t.transaction_date < ?
+       ORDER BY t.transaction_date DESC, t.id DESC`,
+      [req.userId, sixMonthsStart, nextMonthStart]
+    );
+
+    const [budgetRows] = await pool.execute(
+      `SELECT b.category_id, c.name, b.limit_amount
+       FROM budgets b
+       JOIN categories c ON c.id = b.category_id AND c.user_id = b.user_id
+       WHERE b.user_id = ? AND b.month = ?
+       ORDER BY c.name`,
+      [req.userId, monthStart]
+    );
+
+    const totals = { income: 0, expenses: 0, previousIncome: 0, previousExpenses: 0 };
+    const monthlyTotals = {};
+    const categoryTotals = {};
+
+    for (const transaction of transactions) {
+      const amount = Number(transaction.amount);
+      const isIncome = transaction.type === 'income';
+      const totalName = isIncome ? 'income' : 'expenses';
+
+      monthlyTotals[transaction.month] ||= { month: transaction.month, income: 0, expenses: 0 };
+      monthlyTotals[transaction.month][totalName] += amount;
+
+      if (transaction.month === month) {
+        totals[totalName] += amount;
+        if (!isIncome) {
+          categoryTotals[transaction.category_id] ||= {
+            id: transaction.category_id,
+            name: transaction.category,
+            color: transaction.color,
+            amount: 0,
+          };
+          categoryTotals[transaction.category_id].amount += amount;
+        }
+      } else if (transaction.month === previousMonth.slice(0, 7)) {
+        totals[isIncome ? 'previousIncome' : 'previousExpenses'] += amount;
+      }
+    }
+
+    res.json({
+      month,
+      summary: totals,
+      monthly: Object.values(monthlyTotals),
+      categories: Object.values(categoryTotals).sort((a, b) => b.amount - a.amount),
+      recent: transactions.filter(row => row.month === month).slice(0, 5),
+      budgets: budgetRows.map(row => ({
+        ...row,
+        limit_amount: Number(row.limit_amount),
+        spent: categoryTotals[row.category_id]?.amount || 0,
+      })),
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.use((error, req, res, next) => {
