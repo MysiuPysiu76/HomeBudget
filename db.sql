@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO users (name, lastname, username, email, password_hash)
-VALUES ('Test','User','test','test@example.com','$2a$12$LYqnxiwQPROxhUQU.0mBq.3YBG6DgqEpEjYi0B.JaZE9K43cyUJqi');
+VALUES ('Michaelo','Capullo','test','test@example.com','$2a$12$LYqnxiwQPROxhUQU.0mBq.3YBG6DgqEpEjYi0B.JaZE9K43cyUJqi');
 
 INSERT INTO categories (user_id, name, type, color) VALUES
 (1, 'Income', 'income', '#22c55e'),
@@ -70,7 +70,7 @@ INSERT INTO categories (user_id, name, type, color) VALUES
 (1, 'Shoping', 'expense', '#84cc16');
 
 INSERT INTO transactions (user_id, category_id, type, amount, transaction_date, title) VALUES
-(1, 1, 'income',  520000, '2026-10-16', 'Moje saldo bankowe'),
+(1, 1, 'income',  1520000, '2026-10-16', 'Moje saldo bankowe'),
 (1, 1, 'income',  520000, '2026-11-01', 'Wypłata'),
 (1, 6, 'expense', 180000, '2026-11-02', 'Czynsz'),
 (1, 3, 'expense',  28500, '2026-11-03', 'Zakupy spożywcze'),

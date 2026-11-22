@@ -1,8 +1,8 @@
 
 import { useContext, useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
 import { AuthContext } from '../../AuthContext';
 import Sidebar from '../dashboard/Sidebar';
+import ErrorPage from './ErrorPage';
 import '../../css/dashboard.css';
 
 const money = new Intl.NumberFormat('pl-PL', {
@@ -34,7 +34,7 @@ function getPercentChange(current, previous) {
 }
 
 export default function Dashboard() {
-    const { user } = useContext(AuthContext);
+    const { user, loading } = useContext(AuthContext);
     const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
     const [data, setData] = useState(null);
     const [error, setError] = useState('');
@@ -53,7 +53,8 @@ export default function Dashboard() {
             }).catch((requestError) => setError(requestError.message));
     }, [month, user]);
 
-    if (!user) return <Navigate to="/login" replace />
+    if (loading) return <p className="dashboard-message">Sprawdzanie logowania...</p>;
+    if (!user) return <ErrorPage title="Blad 403" message="Zaloguj się, aby otworzyć dashboard." />;
     
     const incomeChange = data && getPercentChange(data.summary.income, data.summary.previousIncome);
     const expenseChange = data && getPercentChange(data.summary.expenses, data.summary.previousExpenses);
