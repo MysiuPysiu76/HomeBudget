@@ -37,6 +37,7 @@ function publicUser(user) {
   return {
     name: user.name,
     lastname: user.lastname,
+    currency: user.currency || 'PLN',
   };
 }
 
@@ -73,7 +74,7 @@ app.post('/api/auth/login', async (req, res, next) => {
   const password = body.password;
 
   try {
-    const [users] = await pool.execute('SELECT id, name, lastname, username, email, password_hash FROM users WHERE email = ? OR username = ? LIMIT 1',[identity, identity]);
+    const [users] = await pool.execute('SELECT id, name, lastname, username, email, password_hash, currency FROM users WHERE email = ? OR username = ? LIMIT 1',[identity, identity]);
     const user = users[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({ error: 'Incorrect lgin or password' });
@@ -89,7 +90,7 @@ app.post('/api/auth/login', async (req, res, next) => {
 
 app.get('/api/auth/me', requireLogin, async (req, res, next) => {
   try {
-    const [users] = await pool.execute('SELECT name, lastname FROM users WHERE id = ? LIMIT 1', [req.userId]);
+    const [users] = await pool.execute('SELECT name, lastname, currency FROM users WHERE id = ? LIMIT 1', [req.userId]);
     if (!users[0]) {
       return req.session.destroy(() => res.status(401).json({ error: 'Session expired' }));
     }
@@ -105,6 +106,22 @@ app.post('/api/auth/logout', (req, res, next) => {
     res.clearCookie('homebudget.sid');
     res.sendStatus(204);
   });
+});
+
+app.put('/api/auth/currency', requireLogin, async (req, res, next) => {
+  const currency = cleanString(req.body?.currency).toUpperCase();
+  const allowedCurrencies = ['PLN', 'RUB', 'EUR', 'USD', 'ZWG', 'CNY', 'CZK', 'GBP', 'CHF'];
+
+  if (!allowedCurrencies.includes(currency)) {
+    return res.status(400).json({ error: 'Nieobsługiwana waluta.' });
+  }
+
+  try {
+    await pool.execute('UPDATE users SET currency = ? WHERE id = ?', [currency, req.userId]);
+    res.json({ currency });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.get('/api/dashboard', requireLogin, async (req, res, next) => {

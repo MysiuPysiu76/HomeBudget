@@ -16,7 +16,8 @@ CREATE TABLE users (
     lastname VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
     username VARCHAR(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
     email VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL
+    password_hash VARCHAR(255) NOT NULL,
+    currency CHAR(3) NOT NULL DEFAULT 'pln'
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE categories (
@@ -46,6 +47,22 @@ CREATE TABLE IF NOT EXISTS transactions (
     FOREIGN KEY (user_id, category_id)
     REFERENCES categories(user_id, id) ON DELETE RESTRICT,
   INDEX idx_transactions_user_date (user_id, transaction_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS budgets (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  category_id INT NOT NULL,
+  month DATE NOT NULL COMMENT 'Use the first day of the month',
+  limit_amount INT NOT NULL COMMENT 'Limit in grosze',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_budgets_user_category_month (user_id, category_id, month),
+  CONSTRAINT chk_budgets_positive_limit CHECK (limit_amount > 0),
+  CONSTRAINT fk_budgets_user
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_budgets_category_owner
+    FOREIGN KEY (user_id, category_id)
+    REFERENCES categories(user_id, id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS sessions (
@@ -102,3 +119,7 @@ INSERT INTO transactions (user_id, category_id, type, amount, transaction_date, 
 (1, 2, 'income',   20000, '2026-11-18', 'Drobne zlecenie'),
 (1, 3, 'expense',  16700, '2026-11-20', 'Zakupy spożywcze');
 
+INSERT INTO budgets (user_id, category_id, month, limit_amount) VALUES
+(1, 3, '2026-11-01', 150000),
+(1, 4, '2026-11-01', 70000),
+(1, 8, '2026-11-01', 25000);

@@ -4,9 +4,16 @@
 }
 
 .dashboard-panel {
+    padding: 12px 10px;
+}
+
+.dashboard-panel, .dashboard-panel-settings {
     flex: 1;
     min-width: 0;
-    padding: 12px 10px;
+}
+
+.dashboard-panel-settings {
+  padding: 14px 13px;  
 }
 
 .dashboard-heading {
@@ -81,6 +88,70 @@
     color: #a13c32; 
 }
 
+.dashboard-panel-settings .content {
+    width: 400px;
+    max-width: 700px;
+}
+
+.dashboard-panel-settings .card {
+    gap: 3px;
+}
+
+.dashboard-panel-settings .option {
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dashboard-panel-settings .option label {
+    color: #465248;
+    font-size: 15px;
+}
+
+.dashboard-panel-settings select {
+    min-width: 110px;
+    padding: 10px 12px;
+    border: 1px solid #d8d5cd;
+    border-radius: 9px;
+    background-color: #f8f7f3;
+    color: #354139;
+}
+
+.dashboard-panel-settings select:hover {
+    border-color: #aab5a9;
+    background-color: #fffefa;
+}
+
+.dashboard-panel-settings select:focus-visible {
+    border-color: #718574;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(113, 133, 116, 0.16);
+}
+
+.dashboard-panel-settings select:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.dashboard-panel-settings option {
+    background-color: #f8f7f3;
+    color: #354139;
+}
+
+.dashboard-panel-settings .currency-note {
+    width: 100%;
+    margin-top: 0;
+    color: #777d75;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dashboard-panel-settings .currency-error {
+    margin-top: 8px;
+    color: #a13c32;
+    font-size: 13px;
+}
+
 @media (max-width: 800px) {
     .summary-cards { 
         grid-template-columns: 1fr;
@@ -91,12 +162,15 @@
     .dashboard { 
         flex-direction: column; 
     }
+
     .dashboard-panel { 
         padding: 14px; 
     }
+
     .dashboard-heading h1 { 
         font-size: 23px;
      }
+
     .summary-card {
          min-height: 120px; 
     }

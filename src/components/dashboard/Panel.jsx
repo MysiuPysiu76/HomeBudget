@@ -1,14 +1,17 @@
 
 import { useContext, useEffect, useState } from 'react';
-
 import { AuthContext } from '../../AuthContext';
 import ErrorPage from '../pages/ErrorPage';
 
-
 export default function Panel() {
+    const { user, loading } = useContext(AuthContext);
+    const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
+    const [data, setData] = useState(null);
+    const [error, setError] = useState('');
+
     const money = new Intl.NumberFormat('pl-PL', {
         style: 'currency',
-        currency: 'PLN'
+        currency: user?.currency?.toUpperCase() || 'PLN'
     });
 
     const today = new Intl.DateTimeFormat('en-GB', {
@@ -18,8 +21,8 @@ export default function Panel() {
         year: 'numeric'
     }).format(new Date());
 
-    function formatMoney(grosze) {
-        return money.format(grosze / 100);
+    function formatMoney(m) {
+        return money.format(m / 100);
     }
 
     function getMonthName(month) {
@@ -33,11 +36,6 @@ export default function Panel() {
         if (!previous) return null;
         return ((current - previous) / previous) * 100;
     }
-
-    const { user, loading } = useContext(AuthContext);
-    const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
-    const [data, setData] = useState(null);
-    const [error, setError] = useState('');
 
     useEffect(() => {
         if (!user) return;
