@@ -1,0 +1,96 @@
+{
+  "nav": {
+    "dashboard": "Dashboard"
+  },
+  "footer": {
+    "cookies": "About Cookies",
+    "privacy": "Privacy Policy",
+    "social-media": "Our social media",
+    "documents": "Useful documents",
+    "edu-project": "Educational Project",
+    "rights": "All rights reserved."
+  },
+  "auth": {
+    "form": {
+      "placeholder": {
+        "login": "your.mail@supermail.net",
+        "password": "!STr0ng@Pass*371"
+      },
+      "login": "E-mail or Username",
+      "mail": "E-mail",
+      "password": "Password",
+      "confirm-password": "Confirm password",
+      "have-account": "Do you already have an account? ",
+      "no-have-account": "Don't have an account? ",
+      "create-account": "Create Account"
+    },
+    "error": {
+      "unable-login": "Unable to login",
+      "server": "Unable to connect with server"
+    },
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register"
+  },
+  "sidebar": {
+    "menu": "Menu",
+    "settings": "Settings",
+    "desktop": "Desktop",
+    "transactions": "Transactions",
+    "categories": "Categories",
+    "limits": "Budget Limits",
+    "your-data": "Your Data",
+    "img": "User profile image"
+  },
+  "settings": {
+    "language": "Language",
+    "currency": "Currency",
+    "currency.desc": "Changing the currency alters the display format, but it does not recalculate the recorded amounts"
+  },
+  "index": {
+    "control": {
+      "title": "Control your home budget and finances with us",
+      "description": "HomeBudget is a simple application for managing your home budget. It allows you to track revenue and expenses, set monthly limits, view transaction history, and check savings. With clear statistics, you always know where your money is going.",
+      "panel": {
+        "summary": "Financial summary",
+        "balance": "Your balance",
+        "income": "Incomes",
+        "expenses": "Expenses"
+      }
+    },
+    "how":{
+      "title": "How it works?",
+      "step-1": "Create Account",
+      "step-2": "Add Transactions",
+      "step-3": "Control Your Finances",
+      "img": "An image for how it works section which presents a piggy bank with flying money"
+    },
+    "functions": {
+      "categories": {
+        "title": "Categories",
+        "description": "Organize your expenses by your own categories and colors"
+      },
+      "transactions": {
+        "title": "Transactions",
+        "description": "Add, edit and delete revenue and expenses. Have a complete history of the operation"
+      },
+      "limits": {
+        "title": "Budget Limits",
+        "description": "Set limits for categories and receive warnings about their use"
+      },
+      "data": {
+        "title": "Data Export",
+        "description": "Export and import financial data using CSV files"
+      },
+      "statistics": {
+        "title": "Statistics",
+        "description": "Analyze your finances with charts and monthly summaries"
+      },
+      "cyclic": {
+        "title": "Recurring Transactions",
+        "description": "Plan regular payments and revenue"
+      },
+      "title": "Everything you need to manage your budget"
+    }
+  }
+}

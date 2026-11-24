@@ -1,0 +1,96 @@
+{
+  "nav": {
+    "dashboard": "Panel"
+  },
+  "footer": {
+    "cookies": "Informacje o plikach cookie",
+    "privacy": "Polityka prywatności",
+    "social-media": "Nasze media społecznościowe",
+    "documents": "Przydatne dokumenty",
+    "edu-project": "Projekt edukacyjny",
+    "rights": "Wszelkie prawa zastrzeżone."
+  },
+  "auth": {
+    "form": {
+      "placeholder": {
+        "login": "twoj.adres@email.pl",
+        "password": "!STr0ng@Pass*371"
+      },
+      "login": "E-mail lub nazwa użytkownika",
+      "mail": "E-mail",
+      "password": "Hasło",
+      "confirm-password": "Potwierdź hasło",
+      "have-account": "Masz już konto? ",
+      "no-have-account": "Nie masz konta? ",
+      "create-account": "Utwórz konto"
+    },
+    "error": {
+      "unable-login": "Nie udało się zalogować",
+      "server": "Nie można połączyć się z serwerem"
+    },
+    "logout": "Wyloguj się",
+    "login": "Zaloguj się",
+    "register": "Zarejestruj się"
+  },
+  "sidebar": {
+    "menu": "Menu",
+    "settings": "Ustawienia",
+    "desktop": "Pulpit",
+    "transactions": "Transakcje",
+    "categories": "Kategorie",
+    "limits": "Limity budżetowe",
+    "your-data": "Twoje dane",
+    "img": "Zdjęcie profilowe użytkownika"
+  },
+  "settings": {
+    "language": "Język",
+    "currency": "Waluta",
+    "currency.desc": "Zmiana waluty zmienia format wyświetlania, ale nie przelicza zapisanych kwot."
+  },
+  "index": {
+    "control": {
+      "title": "Zarządzaj domowym budżetem i finansami",
+      "description": "HomeBudget to prosta aplikacja do zarządzania domowym budżetem. Pozwala śledzić przychody i wydatki, ustawiać miesięczne limity, przeglądać historię transakcji i kontrolować oszczędności. Dzięki czytelnym statystykom zawsze wiesz, na co przeznaczasz swoje pieniądze.",
+      "panel": {
+        "summary": "Podsumowanie finansów",
+        "balance": "Twoje saldo",
+        "income": "Przychody",
+        "expenses": "Wydatki"
+      }
+    },
+    "how": {
+      "title": "Jak to działa?",
+      "step-1": "Utwórz konto",
+      "step-2": "Dodaj transakcje",
+      "step-3": "Kontroluj swoje finanse",
+      "img": "Skarbonka z unoszącymi się wokół pieniędzmi"
+    },
+    "functions": {
+      "categories": {
+        "title": "Kategorie",
+        "description": "Porządkuj wydatki według własnych kategorii i kolorów"
+      },
+      "transactions": {
+        "title": "Transakcje",
+        "description": "Dodawaj, edytuj i usuwaj przychody oraz wydatki. Przeglądaj pełną historię transakcji"
+      },
+      "limits": {
+        "title": "Limity budżetowe",
+        "description": "Ustawiaj limity dla kategorii i otrzymuj ostrzeżenia o ich wykorzystaniu"
+      },
+      "data": {
+        "title": "Eksport danych",
+        "description": "Eksportuj i importuj dane finansowe za pomocą plików CSV"
+      },
+      "statistics": {
+        "title": "Statystyki",
+        "description": "Analizuj swoje finanse za pomocą wykresów i miesięcznych podsumowań"
+      },
+      "cyclic": {
+        "title": "Transakcje cykliczne",
+        "description": "Planuj regularne płatności i przychody"
+      },
+      "title": "Wszystko, czego potrzebujesz do zarządzania budżetem"
+    }
+  }
+}

@@ -1,11 +1,20 @@
 
 import { useContext, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../AuthContext';
 
 export default function Settings() {
     const { user, setUser } = useContext(AuthContext);
+    const { t, i18n } = useTranslation();
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
+    const language = (i18n.resolvedLanguage || i18n.language).replace('_', '-');
+
+    function handleLanguageChange(event) {
+        const language = event.target.value;
+        localStorage.setItem('language', language);
+        i18n.changeLanguage(language);
+    }
 
     async function handleCurrencyChange(event) {
         const currency = event.target.value;
@@ -34,7 +43,14 @@ export default function Settings() {
         <div className="dashboard-panel-settings flex center-x center-y">
             <div className="card flex center-x center-y content">
                 <div className="option space-beetwen-x flex w-100">
-                    <label htmlFor="currency">Waluta</label>
+                    <label htmlFor="language">{t("settings.language")}</label>
+                    <select id="language" name="language" value={language} onChange={handleLanguageChange}>
+                        <option value="pl-PL">Polski</option>
+                        <option value="en-US">English</option>
+                    </select>
+                </div>
+                <div className="option space-beetwen-x flex w-100">
+                    <label htmlFor="currency">{t("settings.currency")}</label>
                     <select id="currency" name="currency" value={user?.currency?.toUpperCase() || 'PLN'} onChange={handleCurrencyChange} disabled={saving}>
                         <option value="PLN">PLN</option>
                         <option value="RUB">RUB</option>
@@ -47,7 +63,7 @@ export default function Settings() {
                         <option value="CHF">CHF</option>
                     </select>
                 </div>
-                <p className="currency-note">Zmiana waluty zmienia format wyświetlania, ale nie przelicza zapisanych kwot.</p>
+                <p className="currency-note">{t("settings.currency.desc")}</p>
                 {error && <p className="currency-error" role="alert">{error}</p>}
             </div>
         </div>
