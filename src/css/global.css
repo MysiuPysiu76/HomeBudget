@@ -101,6 +101,10 @@ span {
     flex-direction: column;
 }
 
+.row {
+    flex-direction: row;
+}
+
 .no-select {
     user-select: none;
 }

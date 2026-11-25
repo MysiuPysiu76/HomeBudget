@@ -92,5 +92,10 @@
       },
       "title": "Everything you need to manage your budget"
     }
+  },
+  "categories": {
+    "your": "Your categories",
+    "remove": "Remove",
+    "empty": "You don't have any categories yet"
   }
 }

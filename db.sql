@@ -35,7 +35,7 @@ CREATE TABLE categories (
 CREATE TABLE IF NOT EXISTS transactions (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   user_id BIGINT NOT NULL,
-  category_id INT NOT NULL,
+  category_id INT NULL,
   type ENUM('income', 'expense') NOT NULL,
   amount INT NOT NULL,
   transaction_date DATE NOT NULL,

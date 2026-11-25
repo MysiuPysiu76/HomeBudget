@@ -11,8 +11,7 @@ const port = Number(process.env.PORT || 3000);
 const sessionSecret = process.env.SESSION_SECRET;
 const sessionStore = new SessionStore(pool);
 
-chechEnv();
-
+checkEnv();
 
 const expiredSessionCleanup = setInterval(() => {
   pool.execute('DELETE FROM sessions WHERE expires_at <= ?', [Date.now()]).catch(e => console.error(e.message));
@@ -77,7 +76,7 @@ app.post('/api/auth/login', async (req, res, next) => {
     const [users] = await pool.execute('SELECT id, name, lastname, username, email, password_hash, currency FROM users WHERE email = ? OR username = ? LIMIT 1',[identity, identity]);
     const user = users[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
-      return res.status(401).json({ error: 'Incorrect lgin or password' });
+      return res.status(401).json({ error: 'Incorrect login or password' });
     }
 
     await pool.execute('UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?', [user.id]);
@@ -113,7 +112,7 @@ app.put('/api/auth/currency', requireLogin, async (req, res, next) => {
   const allowedCurrencies = ['PLN', 'RUB', 'EUR', 'USD', 'ZWG', 'CNY', 'CZK', 'GBP', 'CHF'];
 
   if (!allowedCurrencies.includes(currency)) {
-    return res.status(400).json({ error: 'Nieobsługiwana waluta.' });
+    return res.status(400).json({ error: 'unsupported currency' });
   }
 
   try {
@@ -121,6 +120,74 @@ app.put('/api/auth/currency', requireLogin, async (req, res, next) => {
     res.json({ currency });
   } catch (error) {
     next(error);
+  }
+});
+
+app.get('/api/categories', requireLogin, async (req, res, next) => {
+  try {
+    const [categories] = await pool.execute(
+      'SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY type, name',
+      [req.userId]
+    );
+    res.json({ categories });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.put('/api/categories/:id', requireLogin, async (req, res, next) => {
+  const name = cleanString(req.body?.name);
+  const color = cleanString(req.body?.color);
+  if (!/^\d+$/.test(req.params.id) || !name || name.length > 100 || !/^#[0-9a-fA-F]{6}$/.test(color)) {
+    return res.status(400).json({ error: 'Enter name and color in hex format' });
+  }
+
+  try {
+    const [result] = await pool.execute(
+      'UPDATE categories SET name = ?, color = ? WHERE id = ? AND user_id = ?',
+      [name, color, req.params.id, req.userId]
+    );
+    if (result.affectedRows === 0) {
+      const [rows] = await pool.execute(
+        'SELECT id FROM categories WHERE id = ? AND user_id = ?',
+        [req.params.id, req.userId]
+      );
+      if (rows.length === 0) return res.status(404).json({ error: 'Category not found' });
+    }
+    res.json({ id: Number(req.params.id), name, color });
+  } catch (error) {
+    if (error.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'Category with this name exists' });
+    next(error);
+  }
+});
+
+app.delete('/api/categories/:id', requireLogin, async (req, res, next) => {
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'Incorrect categoy id' });
+
+  const connection = await pool.getConnection();
+  let transactionStarted = false;
+  try {
+    await connection.beginTransaction();
+    transactionStarted = true;
+
+    await connection.execute('DELETE FROM budgets WHERE user_id = ? AND category_id = ?', [req.userId, req.params.id]);
+    await connection.execute('UPDATE transactions SET category_id = NULL WHERE user_id = ? AND category_id = ?', [req.userId, req.params.id]);
+
+    const [result] = await connection.execute('DELETE FROM categories WHERE id = ? AND user_id = ?', [req.params.id, req.userId]);
+    if (result.affectedRows === 0) {
+      await connection.rollback();
+      transactionStarted = false;
+      return res.status(404).json({ error: 'Category not found' });
+    }
+
+    await connection.commit();
+    transactionStarted = false;
+    res.sendStatus(204);
+  } catch (error) {
+    if (transactionStarted) await connection.rollback();
+    next(error);
+  } finally {
+    connection.release();
   }
 });
 
@@ -143,13 +210,12 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
       `SELECT t.id, t.title, t.type, t.amount,
         DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
         DATE_FORMAT(t.transaction_date, '%Y-%m') AS month,
-        c.id AS category_id, c.name AS category, c.color
+        c.id AS category_id, COALESCE(c.name, 'Bez kategorii') AS category, c.color
        FROM transactions t
-       JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id
+       LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id
        WHERE t.user_id = ? AND t.transaction_date >= ? AND t.transaction_date < ?
        ORDER BY t.transaction_date DESC, t.id DESC`,
-      [req.userId, sixMonthsStart, nextMonthStart]
-    );
+      [req.userId, sixMonthsStart, nextMonthStart]);
 
     const [budgetRows] = await pool.execute(
       `SELECT b.category_id, c.name, b.limit_amount
@@ -157,8 +223,7 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
        JOIN categories c ON c.id = b.category_id AND c.user_id = b.user_id
        WHERE b.user_id = ? AND b.month = ?
        ORDER BY c.name`,
-      [req.userId, monthStart]
-    );
+      [req.userId, monthStart]);
 
     const totals = { income: 0, expenses: 0, previousIncome: 0, previousExpenses: 0 };
     const monthlyTotals = {};
@@ -174,7 +239,7 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
 
       if (transaction.month === month) {
         totals[totalName] += amount;
-        if (!isIncome) {
+        if (!isIncome && transaction.category_id !== null) {
           categoryTotals[transaction.category_id] ||= {
             id: transaction.category_id,
             name: transaction.category,
@@ -208,7 +273,8 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
 app.use((error, req, res, next) => {
   console.error(error);
   if (res.headersSent) return next(error);
-  res.status(500).json({ error: 'Server error' });
+  const message = process.env.NODE_ENV === 'production' ? 'Server error' : error.message;
+  res.status(500).json({ error: message || 'Server error' });
 });
 
 async function start() {
@@ -222,7 +288,7 @@ start().catch((error) => {
   process.exit(1);
 });
 
-function chechEnv() {
+function checkEnv() {
     for (const variable of ['DB_HOST', 'DB_USER', 'DB_NAME']) {
         if (!process.env[variable]) throw new Error(`Set ${variable} in backend/.env.`);
     }

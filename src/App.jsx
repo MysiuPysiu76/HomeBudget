@@ -19,6 +19,7 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/" element={<MainPage />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard/categories" element={<Dashboard page='categories' />} />
             <Route path="/dashboard/settings" element={<Dashboard page='settings' />} />
             <Route path="*" element={<ErrorPage />} />
           </Routes>

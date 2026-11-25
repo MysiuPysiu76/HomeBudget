@@ -16,7 +16,7 @@ export default function Sidebar({selected}) {
                 <h3 className='no-select'>{t("sidebar.menu")}</h3>
                 <a href="/dashboard" className={linkClass('panel')}><MdDashboard aria-hidden="true" />{t("sidebar.desktop")}</a>
                 <a href="" className={linkClass('transactions')}><MdReceiptLong aria-hidden="true" />{t("sidebar.transactions")}</a>
-                <a href="" className={linkClass('categories')}><MdCategory aria-hidden="true" />{t("sidebar.categories")}</a>
+                <a href="/dashboard/categories" className={linkClass('categories')}><MdCategory aria-hidden="true" />{t("sidebar.categories")}</a>
                 <a href="" className={linkClass('budgets')}><MdSavings aria-hidden="true" />{t("sidebar.limits")}</a>
                 <a href="/dashboard/settings" className={linkClass('settings')}><MdSettings aria-hidden="true" />{t("sidebar.settings")}</a>
                 <a href="" className={linkClass('profile')}><MdPerson aria-hidden="true" />{t("sidebar.your-data")}</a>

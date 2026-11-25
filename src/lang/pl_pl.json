@@ -92,5 +92,10 @@
       },
       "title": "Wszystko, czego potrzebujesz do zarządzania budżetem"
     }
+  },
+  "categories": {
+    "your": "Twoje kategorie",
+    "remove": "Usuń kategorię",
+    "empty": "Nie masz jeszcze żadnych kategorii"
   }
 }

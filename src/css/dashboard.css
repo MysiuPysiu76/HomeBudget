@@ -152,6 +152,134 @@
     font-size: 13px;
 }
 
+.categories-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.categories-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.categories-heading h1 {
+    margin-top: 4px;
+    color: #303a33;
+    font-size: 27px;
+}
+
+.categories-section h2 {
+    margin-bottom: 12px;
+    color: #465248;
+    font-size: 17px;
+}
+
+.categories-list {
+    gap: 10px;
+}
+
+.dashboard .category-entry {
+    min-height: 28px;
+}
+
+.dashboard .add-btn {
+    background-color: #64766A;
+    margin: 5px 10px 5px 5px;
+}
+
+.dashboard .category-entry .color-box {
+    min-height: 21px;
+    min-width: 45px;
+    border-radius: 4px;
+}
+
+.dashboard .category-entry {
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+    padding: 7px 4px;
+}
+
+.category-info, .category-actions {
+    display: flex;
+    align-items: center;
+}
+
+.category-info {
+    min-width: 0;
+    gap: 12px;
+}
+
+.category-info .title {
+    overflow-wrap: anywhere;
+    color: #303a33;
+}
+
+.category-actions {
+    flex: 0 0 auto;
+    gap: 7px;
+    margin-left: auto;
+}
+
+.category-action {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #56655b;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.category-action.edit:hover {
+    background: #e0e7df;
+    color: #385842;
+}
+
+.category-action.remove:hover {
+    background: #f2dfdc;
+    color: #a13c32;
+}
+
+.category-action:focus-visible {
+    outline: 2px solid #64766a;
+    outline-offset: 2px;
+}
+
+.category-divider {
+    height: 1px;
+    border: 0;
+    background: #dcd8d0;
+}
+
+.categories-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.categories-error button {
+    padding: 7px 11px;
+    border: 1px solid #d8d5cd;
+    border-radius: 8px;
+    background: #f8f7f3;
+    color: #465248;
+    cursor: pointer;
+}
+
+.categories-error button:hover {
+    background: #ede9e2;
+}
+
 @media (max-width: 800px) {
     .summary-cards { 
         grid-template-columns: 1fr;
