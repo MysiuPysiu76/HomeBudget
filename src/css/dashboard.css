@@ -177,8 +177,9 @@
     font-size: 17px;
 }
 
-.categories-list {
-    gap: 10px;
+.dashboard .list {
+    margin-top: 20px;
+    margin-bottom: 40px;
 }
 
 .dashboard .category-entry {

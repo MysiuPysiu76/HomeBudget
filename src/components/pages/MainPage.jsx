@@ -67,8 +67,8 @@ export default function MainPage() {
                         <h3>3. {t("index.how.step-3")}</h3>
                     </div>
                 </div>
-                <div className="section posibilities">
-                    <h2>{t("index.functions.title")}</h2>
+                <div className="section possibilities">
+                    <h2 className="text-center">{t("index.functions.title")}</h2>
                     <section className="grid">
                         <MainDecorationPane name={t("index.functions.transactions.title")} desc={t("index.functions.transactions.description")} icon={<MdAccountBalance/>}/>
                         <MainDecorationPane name={t("index.functions.categories.title")} desc={t("index.functions.categories.description")} icon={<MdTag/>}/>

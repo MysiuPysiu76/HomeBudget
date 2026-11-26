@@ -116,3 +116,6 @@ span {
 .space-beetwen-y {
     align-content: space-between;
 }
+.text-center {
+    text-align: center;
+}
