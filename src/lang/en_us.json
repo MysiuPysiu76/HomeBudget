@@ -95,7 +95,22 @@
   },
   "categories": {
     "your": "Your categories",
+    "create": "New Category",
+    "edit": "Edit",
     "remove": "Remove",
-    "empty": "You don't have any categories yet"
+    "empty": "You don't have any categories yet",
+    "form": {
+      "addTitle": "Add category",
+      "editTitle": "Edit category",
+      "name": "Name",
+      "type": "Type",
+      "income": "Income",
+      "expense": "Expense",
+      "color": "Color",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving...",
+      "saveError": "Could not save the category."
+    }
   }
 }

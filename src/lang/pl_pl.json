@@ -95,7 +95,22 @@
   },
   "categories": {
     "your": "Twoje kategorie",
+    "create": "Nowa kategoria",
+    "edit": "Edytuj kategorię",
     "remove": "Usuń kategorię",
-    "empty": "Nie masz jeszcze żadnych kategorii"
+    "empty": "Nie masz jeszcze żadnych kategorii",
+    "form": {
+      "addTitle": "Dodaj kategorię",
+      "editTitle": "Edytuj kategorię",
+      "name": "Nazwa",
+      "type": "Rodzaj",
+      "income": "Przychód",
+      "expense": "Wydatek",
+      "color": "Kolor",
+      "cancel": "Anuluj",
+      "save": "Zapisz",
+      "saving": "Zapisywanie...",
+      "saveError": "Nie udało się zapisać kategorii."
+    }
   }
 }

@@ -135,6 +135,26 @@ app.get('/api/categories', requireLogin, async (req, res, next) => {
   }
 });
 
+app.post('/api/categories', requireLogin, async (req, res, next) => {
+  const name = cleanString(req.body?.name);
+  const type = cleanString(req.body?.type);
+  const color = cleanString(req.body?.color);
+
+  if (!name || name.length > 100 || !['income', 'expense'].includes(type) || !/^#[0-9a-fA-F]{6}$/.test(color)) {
+    return res.status(400).json({ error: 'Podaj poprawną nazwę, typ i kolor kategorii.' });
+  }
+
+  try {
+    const [result] = await pool.execute('INSERT INTO categories (user_id, name, type, color) VALUES (?, ?, ?, ?)', [req.userId, name, type, color]);
+    res.status(201).json({id: result.insertId, name, type, color,});
+  } catch (error) {
+    if (error.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ error: 'Masz już kategorię o tej nazwie i typie.' });
+    }
+    next(error);
+  }
+});
+
 app.put('/api/categories/:id', requireLogin, async (req, res, next) => {
   const name = cleanString(req.body?.name);
   const color = cleanString(req.body?.color);
@@ -143,15 +163,9 @@ app.put('/api/categories/:id', requireLogin, async (req, res, next) => {
   }
 
   try {
-    const [result] = await pool.execute(
-      'UPDATE categories SET name = ?, color = ? WHERE id = ? AND user_id = ?',
-      [name, color, req.params.id, req.userId]
-    );
+    const [result] = await pool.execute('UPDATE categories SET name = ?, color = ? WHERE id = ? AND user_id = ?', [name, color, req.params.id, req.userId]);
     if (result.affectedRows === 0) {
-      const [rows] = await pool.execute(
-        'SELECT id FROM categories WHERE id = ? AND user_id = ?',
-        [req.params.id, req.userId]
-      );
+      const [rows] = await pool.execute('SELECT id FROM categories WHERE id = ? AND user_id = ?', [req.params.id, req.userId]);
       if (rows.length === 0) return res.status(404).json({ error: 'Category not found' });
     }
     res.json({ id: Number(req.params.id), name, color });
@@ -200,10 +214,8 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
   const [year, monthNumber] = month.split('-').map(Number);
   const monthStart = `${month}-01`;
   const nextMonthStart = new Date(Date.UTC(year, monthNumber, 1)).toISOString().slice(0, 10);
-  const previousMonth = new Date(Date.UTC(year, monthNumber - 2, 1))
-    .toISOString().slice(0, 10);
-  const sixMonthsStart = new Date(Date.UTC(year, monthNumber - 6, 1))
-    .toISOString().slice(0, 10);
+  const previousMonth = new Date(Date.UTC(year, monthNumber - 2, 1)).toISOString().slice(0, 10);
+  const sixMonthsStart = new Date(Date.UTC(year, monthNumber - 6, 1)).toISOString().slice(0, 10);
 
   try {
     const [transactions] = await pool.execute(

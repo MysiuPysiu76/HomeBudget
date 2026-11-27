@@ -49,6 +49,7 @@ export default function Settings() {
                         <option value="en-US">English</option>
                     </select>
                 </div>
+                <hr className="settings-divider w-100" />
                 <div className="option space-beetwen-x flex w-100">
                     <label htmlFor="currency">{t("settings.currency")}</label>
                     <select id="currency" name="currency" value={user?.currency?.toUpperCase() || 'PLN'} onChange={handleCurrencyChange} disabled={saving}>
