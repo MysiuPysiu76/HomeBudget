@@ -112,5 +112,13 @@
       "saving": "Saving...",
       "saveError": "Could not save the category."
     }
+  },
+  "error": {
+    "404": {
+      "title": "Error 404",
+      "message": "Page not found"
+    },
+    "img": "Kot obok komunikatu o błędzie 404, na którym również widnieje kot",
+    "back": "Go to main page"
   }
 }

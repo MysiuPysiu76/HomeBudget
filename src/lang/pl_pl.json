@@ -112,5 +112,13 @@
       "saving": "Zapisywanie...",
       "saveError": "Nie udało się zapisać kategorii."
     }
+  },
+  "error": {
+    "404": {
+      "title": "Kot błędu 404",
+      "message": "Nie znaleziono tej strony"
+    },
+    "img": "Kot obok komunikatu z kotem błędu 404",
+    "back": "Powrót do strony głównej"
   }
 }

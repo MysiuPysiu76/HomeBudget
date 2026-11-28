@@ -1,12 +1,16 @@
 
 import LoginForm from "../LoginForm";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import {useContext, useState} from "react";
 import {useTranslation} from "react-i18next";
+import ErrorPage from "./ErrorPage.jsx";
+import {AuthContext} from "../../AuthContext.js";
 
 export default function LoginPage() {
     const [error, setError] = useState("");
     const { t } = useTranslation();
+    const {user} = useContext(AuthContext);
+    if (user) return <ErrorPage/>;
 
     return (
         <section className="auth flex center-x center-y flex-col w-100">

@@ -3,9 +3,14 @@ import { Link } from "react-router-dom";
 import Button from "../Button";
 import InputBox from "../InputBox";
 import {useTranslation} from "react-i18next";
+import ErrorPage from "./ErrorPage.jsx";
+import {AuthContext} from "../../AuthContext.js";
+import {useContext} from "react";
 
 export default function RegisterPage() {
     const { t } = useTranslation();
+    const {user} = useContext(AuthContext);
+    if (user) return <ErrorPage/>;
 
     return (
         <section className="auth flex center-x center-y flex-col w-100">
