@@ -62,3 +62,52 @@
     color: #f7f4ef;
     background-color: #77897d;
 }
+
+.sidebar-toggle {
+    display: none;
+}
+
+@media (max-width: 620px) {
+    .dashboard .sidebar {
+        flex: 0 0 auto;
+        width: calc(100% - 20px);
+        margin: 10px;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #333;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .sidebar-toggle svg {
+        font-size: 21px;
+    }
+
+    .dashboard .sidebar-menu {
+        display: none;
+    }
+
+    .dashboard .sidebar-menu.open {
+        display: flex;
+    }
+
+    .dashboard .sidebar-menu h3 {
+        display: none;
+    }
+
+    .dashboard .sidebar .profile {
+        display: none;
+    }
+}
