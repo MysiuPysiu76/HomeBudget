@@ -18,7 +18,12 @@
       },
       "login": "E-mail or Username",
       "mail": "E-mail",
+      "username": "Username",
+      "firstname": "Firstname",
+      "surname": "Surname",
       "password": "Password",
+      "current-password": "Current password",
+      "new-password": "New password",
       "confirm-password": "Confirm password",
       "have-account": "Do you already have an account? ",
       "no-have-account": "Don't have an account? ",
@@ -38,9 +43,20 @@
     "desktop": "Desktop",
     "transactions": "Transactions",
     "categories": "Categories",
+    "account": "Account",
     "limits": "Budget Limits",
     "your-data": "Your Data",
     "img": "User profile image"
+  },
+  "account": {
+    "title": "Account details",
+    "loading": "Loading account details...",
+    "passwordNote": "You can optionally set a new password. Your current password is required.",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "saved": "Account details saved.",
+    "loadError": "Could not load account details.",
+    "saveError": "Could not save account details."
   },
   "settings": {
     "language": "Language",

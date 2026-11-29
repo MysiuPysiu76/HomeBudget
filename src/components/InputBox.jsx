@@ -14,6 +14,5 @@ export default function InputBox( {name, id, placeholder = "", type = "text", va
                 maxLength={maxLength}
                 autoComplete={autoComplete}/>
         </label>
-
     );
 }

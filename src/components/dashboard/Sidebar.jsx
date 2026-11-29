@@ -1,6 +1,6 @@
 
 import { useContext } from 'react';
-import { MdDashboard, MdReceiptLong, MdCategory, MdSavings, MdSettings, MdPerson } from 'react-icons/md';
+import { MdDashboard, MdReceiptLong, MdCategory, MdSavings, MdSettings, MdPerson, MdManageAccounts } from 'react-icons/md';
 import { AuthContext } from '../../AuthContext';
 import '../../css/sidebar.css';
 import {useTranslation} from "react-i18next";
@@ -18,6 +18,7 @@ export default function Sidebar({selected}) {
                 <a href="" className={linkClass('transactions')}><MdReceiptLong aria-hidden="true" />{t("sidebar.transactions")}</a>
                 <a href="/dashboard/categories" className={linkClass('categories')}><MdCategory aria-hidden="true" />{t("sidebar.categories")}</a>
                 <a href="" className={linkClass('budgets')}><MdSavings aria-hidden="true" />{t("sidebar.limits")}</a>
+                <a href="/dashboard/account" className={linkClass('account')}><MdManageAccounts aria-hidden="true" />{t("sidebar.account")}</a>
                 <a href="/dashboard/settings" className={linkClass('settings')}><MdSettings aria-hidden="true" />{t("sidebar.settings")}</a>
                 <a href="" className={linkClass('profile')}><MdPerson aria-hidden="true" />{t("sidebar.your-data")}</a>
             </div>

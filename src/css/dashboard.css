@@ -152,6 +152,99 @@
     font-size: 13px;
 }
 
+.account-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.account-card {
+    display: block;
+    padding: 22px;
+}
+
+.account-card h1 {
+    margin-bottom: 20px;
+    color: #303a33;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.account-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.account-form label {
+    gap: 7px;
+    color: #465248;
+    font-size: 14px;
+}
+
+.dashboard .account-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #d8d5cd;
+    border-radius: 9px;
+    background: #fffefa;
+    color: #303a33;
+    font: inherit;
+}
+
+.account-form input:focus-visible {
+    border-color: #718574;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(113, 133, 116, 0.16);
+}
+
+.account-password-note, .account-error, .account-success, .account-save {
+    grid-column: 1 / -1;
+}
+
+.account-password-note {
+    margin: 5px 0 -5px;
+    color: #777d75;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.account-error, .account-success {
+    font-size: 14px;
+}
+
+.account-error {
+    color: #a13c32;
+}
+
+.account-success {
+    color: #38734a;
+}
+
+.account-save {
+    justify-self: end;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #64766a;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.account-save:hover {
+    background: #77897d;
+}
+
+.account-save:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
 .categories-page {
     display: flex;
     flex-direction: column;
@@ -388,6 +481,17 @@
     background: #ede9e2;
 }
 
+.dashboard input {
+    width: 250px;
+    padding: 13px 14px;
+    border: 1px solid #d9dfd9;
+    border-radius: 11px;
+    outline: none;
+    background: #faf8f4;
+    color: #2d3e4e;
+    font-size: inherit;
+}
+
 @media (max-width: 800px) {
     .summary-cards { 
         grid-template-columns: 1fr;
@@ -409,5 +513,13 @@
 
     .summary-card {
          min-height: 120px; 
+    }
+
+    .account-form {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 17px;
     }
 }

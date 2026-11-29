@@ -2,6 +2,7 @@ import '../../css/dashboard.css';
 import Sidebar from '../dashboard/Sidebar';
 import Panel from '../dashboard/Panel';
 import Settings from '../dashboard/Settings';
+import Account from '../dashboard/Account';
 import Categories from "../dashboard/Categories.jsx";
 import ErrorPage from '../pages/ErrorPage';
 import {useContext} from "react";
@@ -16,6 +17,7 @@ export default function Dashboard({page = "panel"}) {
             case "panel": return <Panel/>
             case "categories": return <Categories/>
             case "settings": return <Settings/>
+            case "account": return <Account/>
         }
     }
 

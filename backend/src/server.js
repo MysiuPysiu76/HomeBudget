@@ -99,6 +99,72 @@ app.get('/api/auth/me', requireLogin, async (req, res, next) => {
   }
 });
 
+app.get('/api/account', requireLogin, async (req, res, next) => {
+  try {
+    const [users] = await pool.execute('SELECT username, name, lastname, email FROM users WHERE id = ? LIMIT 1', [req.userId]);
+    if (!users[0]) return res.status(404).json({ error: 'User not found.' });
+    res.json({ account: users[0] });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.put('/api/account', requireLogin, async (req, res, next) => {
+  const username = cleanString(req.body?.username);
+  const name = cleanString(req.body?.name);
+  const lastname = cleanString(req.body?.lastname);
+  const email = cleanString(req.body?.email).toLowerCase();
+  const currentPassword = req.body?.currentPassword;
+  const newPassword = req.body?.newPassword;
+
+  if (
+    username.length < 3 || username.length > 50 || !/^[a-zA-Z0-9._-]+$/.test(username) ||
+    !name || name.length > 100 || !lastname || lastname.length > 100 ||
+    email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    return res.status(400).json({ error: '' });
+  }
+
+  if (newPassword && (typeof newPassword !== 'string' || newPassword.length < 8)) {
+    return res.status(400).json({ error: 'Too short password' });
+  }
+
+  try {
+    let passwordHash;
+    if (newPassword) {
+      if (typeof currentPassword !== 'string' || !currentPassword) {
+        return res.status(400).json({ error: 'Enter current password to set new' });
+      }
+
+      const [users] = await pool.execute('SELECT password_hash FROM users WHERE id = ? LIMIT 1', [req.userId]);
+      if (!users[0]) return res.status(404).json({ error: 'User not found' });
+      if (!(await bcrypt.compare(currentPassword, users[0].password_hash))) {
+        return res.status(400).json({ error: 'bad password' });
+      }
+      passwordHash = await bcrypt.hash(newPassword, 12);
+    }
+
+    if (passwordHash) {
+      await pool.execute(
+        'UPDATE users SET username = ?, name = ?, lastname = ?, email = ?, password_hash = ? WHERE id = ?',
+        [username, name, lastname, email, passwordHash, req.userId]
+      );
+    } else {
+      await pool.execute(
+        'UPDATE users SET username = ?, name = ?, lastname = ?, email = ? WHERE id = ?',
+        [username, name, lastname, email, req.userId]
+      );
+    }
+
+    res.json({ account: { username, name, lastname, email } });
+  } catch (error) {
+    if (error.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ error: 'This username is used' });
+    }
+    next(error);
+  }
+});
+
 app.post('/api/auth/logout', (req, res, next) => {
   req.session.destroy((error) => {
     if (error) return next(error);

@@ -18,7 +18,12 @@
       },
       "login": "E-mail lub nazwa użytkownika",
       "mail": "E-mail",
+      "username": "Nazwa użytkownika",
+      "firstname": "Imię",
+      "surname": "Nazwisko",
       "password": "Hasło",
+      "current-password": "Obecne hasło",
+      "new-password": "Nowe hasło",
       "confirm-password": "Potwierdź hasło",
       "have-account": "Masz już konto? ",
       "no-have-account": "Nie masz konta? ",
@@ -40,7 +45,18 @@
     "categories": "Kategorie",
     "limits": "Limity budżetowe",
     "your-data": "Twoje dane",
+    "account": "Konto",
     "img": "Zdjęcie profilowe użytkownika"
+  },
+  "account": {
+    "title": "Dane konta",
+    "loading": "Pobieranie danych konta...",
+    "passwordNote": "Nowe hasło możesz ustawić opcjonalnie. Wymaga podania obecnego hasła.",
+    "save": "Zapisz zmiany",
+    "saving": "Zapisywanie...",
+    "saved": "Dane konta zostały zapisane.",
+    "loadError": "Nie udało się pobrać danych konta.",
+    "saveError": "Nie udało się zapisać danych konta."
   },
   "settings": {
     "language": "Język",

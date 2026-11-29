@@ -21,6 +21,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard/categories" element={<Dashboard page='categories' />} />
             <Route path="/dashboard/settings" element={<Dashboard page='settings' />} />
+            <Route path="/dashboard/account" element={<Dashboard page='account' />} />
             <Route path="*" element={<ErrorPage />} />
           </Routes>
         </div>
