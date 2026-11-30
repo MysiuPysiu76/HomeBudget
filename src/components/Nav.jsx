@@ -7,7 +7,7 @@ import { AuthContext } from '../AuthContext.js';
 import { useTranslation } from 'react-i18next';
 
 export default function Nav() {
-    const { user, logout } = useContext(AuthContext);
+    const { user, loading, logout } = useContext(AuthContext);
     const { t } = useTranslation();
 
     return (
@@ -23,7 +23,7 @@ export default function Nav() {
                     </span>
                 </div>
                 <div className="left">
-                    {user ? (<>
+                    {loading ? null : user ? (<>
                             <LinkButton link="/dashboard" text={t("nav.dashboard")}/>
                             <button className="link link-button logout-btn no-select" onClick={logout}>{t("auth.logout")}</button>
                         </>

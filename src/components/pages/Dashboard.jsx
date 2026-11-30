@@ -5,12 +5,14 @@ import Settings from '../dashboard/Settings';
 import Account from '../dashboard/Account';
 import Categories from "../dashboard/Categories.jsx";
 import Transactions from '../dashboard/Transactions.jsx';
+import UserData from '../dashboard/UserData.jsx';
 import ErrorPage from '../pages/ErrorPage';
 import {useContext} from "react";
 import {AuthContext} from "../../AuthContext.js";
 
 export default function Dashboard({page = "panel"}) {
-    const {user} = useContext(AuthContext);
+    const {user, loading} = useContext(AuthContext);
+    if (loading) return <></>;
     if (!user) return <ErrorPage/>;
 
     function getContent(page) {
@@ -18,6 +20,7 @@ export default function Dashboard({page = "panel"}) {
             case "panel": return <Panel/>
             case "categories": return <Categories/>
             case "transactions": return <Transactions/>
+            case "data": return <UserData/>
             case "settings": return <Settings/>
             case "account": return <Account/>
         }
