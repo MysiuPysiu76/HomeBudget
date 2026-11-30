@@ -127,6 +127,17 @@
       "save": "Save",
       "saving": "Saving...",
       "saveError": "Could not save the category."
+    },
+    "names": {
+      "food": "Food",
+      "income": "Income",
+      "additional_income": "Additional income",
+      "transport": "Transport",
+      "bills": "Bills",
+      "home": "Home",
+      "health": "Health",
+      "entertainment": "Entertainment",
+      "shopping": "Shopping"
     }
   },
   "transactions": {

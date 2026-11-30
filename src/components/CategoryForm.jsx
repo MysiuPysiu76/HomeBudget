@@ -46,7 +46,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
                         name={t('categories.form.name')}
                         id="category-name"
                         type="text"
-                        value={name}
+                        value={t(name)}
                         onChange={(event) => setName(event.target.value)}
                         maxLength={100}
                         required

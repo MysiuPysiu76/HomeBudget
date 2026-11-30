@@ -127,6 +127,17 @@
       "save": "Zapisz",
       "saving": "Zapisywanie...",
       "saveError": "Nie udało się zapisać kategorii."
+    },
+    "names": {
+      "food": "Jedzenie",
+      "income": "Przychód",
+      "additional_income": "Dodatkowy przychód",
+      "transport": "Transport",
+      "bills": "Rachunki",
+      "home": "Dom",
+      "health": "Zdrowie",
+      "entertainment": "Rozrywka",
+      "shopping": "Zakupy"
     }
   },
   "transactions": {

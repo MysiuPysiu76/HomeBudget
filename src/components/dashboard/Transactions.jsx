@@ -93,7 +93,7 @@ export default function Transactions() {
                                         />
                                         <div className="transaction-description">
                                             <h2>{transaction.title || t('transactions.noDescription')}</h2>
-                                            <p>{transaction.category}</p>
+                                            <p>{t(transaction.category)}</p>
                                         </div>
                                     </div>
                                     <div className="transaction-details">

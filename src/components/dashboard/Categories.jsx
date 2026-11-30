@@ -66,8 +66,8 @@ export default function Categories() {
         fetch('/api/categories', { credentials: 'include', signal: controller.signal })
             .then(async (response) => {
                 const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Nie udało się pobrać kategorii.');
-                if (!Array.isArray(result.categories)) throw new Error('Serwer zwrócił nieprawidłowe dane kategorii.');
+                if (!response.ok) throw new Error(result.error || 'Error while fetchn categories');
+                if (!Array.isArray(result.categories)) throw new Error('Incorrect data');
                 return result;
             })
             .then((result) => {
@@ -75,7 +75,7 @@ export default function Categories() {
             })
             .catch((requestError) => {
                 if (!active) return;
-                setError(requestError.name === 'AbortError' ? 'Backedn error' : requestError.message);
+                setError(requestError.name === 'AbortError' ? 'Backend error' : requestError.message);
             })
             .finally(() => {
                 clearTimeout(timeout);
@@ -87,9 +87,6 @@ export default function Categories() {
             controller.abort();
         };
     }, [user, authLoading]);
-
-    if (authLoading) return <p className="dashboard-message">Sprawdzanie logowania...</p>;
-    if (!user) return <ErrorPage title="Błąd 403" message="Zaloguj się, aby zobaczyć kategorie." />;
 
     return (
         <div className="dashboard-panel categories-page">
@@ -115,7 +112,7 @@ export default function Categories() {
                                         <div className="category-entry w-100 flex row">
                                             <div className="category-info flex row">
                                                 <div className="color-box" style={{ background: category.color }} />
-                                                <p className="title">{category.name}</p>
+                                                <p className="title">{t(category.name)}</p>
                                             </div>
                                             <div className="category-actions flex row">
                                                 <button type="button" className="category-action edit" onClick={() => openEditCategoryForm(category)} aria-label={t('categories.edit')} title={t('categories.edit')}>

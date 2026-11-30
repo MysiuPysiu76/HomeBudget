@@ -76,15 +76,15 @@ INSERT INTO users (name, lastname, username, email, password_hash)
 VALUES ('Michaelo','Capullo','test','test@example.com','$2a$12$LYqnxiwQPROxhUQU.0mBq.3YBG6DgqEpEjYi0B.JaZE9K43cyUJqi');
 
 INSERT INTO categories (user_id, name, type, color) VALUES
-(1, 'Income', 'income', '#22c55e'),
-(1, 'Additional income', 'income', '#14b8a6'),
-(1, 'Food', 'expense', '#f97316'),
-(1, 'Transport', 'expense', '#0ea5e9'),
-(1, 'Bills', 'expense', '#8b5cf6'),
-(1, 'Home', 'expense', '#64748b'),
-(1, 'Health', 'expense', '#ec4899'),
-(1, 'Entertaiment', 'expense', '#eab308'),
-(1, 'Shoping', 'expense', '#84cc16');
+(1, 'categories.names.income', 'income', '#22c55e'),
+(1, 'categories.names.additional_income', 'income', '#14b8a6'),
+(1, 'categories.names.food', 'expense', '#f97316'),
+(1, 'categories.names.transport', 'expense', '#0ea5e9'),
+(1, 'categories.names.bills', 'expense', '#8b5cf6'),
+(1, 'categories.names.home', 'expense', '#64748b'),
+(1, 'categories.names.health', 'expense', '#ec4899'),
+(1, 'categories.names.entertainment', 'expense', '#eab308'),
+(1, 'categories.names.shopping', 'expense', '#84cc16');
 
 INSERT INTO transactions (user_id, category_id, type, amount, transaction_date, title) VALUES
 (1, 1, 'income',  1520000, '2026-10-16', 'Moje saldo bankowe'),
