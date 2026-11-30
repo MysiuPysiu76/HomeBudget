@@ -129,6 +129,15 @@
       "saveError": "Nie udało się zapisać kategorii."
     }
   },
+  "transactions": {
+    "title": "Transakcje",
+    "month": "Miesiąc",
+    "loading": "Pobieranie transakcji...",
+    "empty": "Brak transakcji w tym miesiącu.",
+    "noDescription": "Bez opisu",
+    "loadError": "Nie udało się pobrać transakcji.",
+    "loginRequired": "Zaloguj się, aby zobaczyć transakcje."
+  },
   "error": {
     "404": {
       "title": "Kot błędu 404",

@@ -145,15 +145,9 @@ app.put('/api/account', requireLogin, async (req, res, next) => {
     }
 
     if (passwordHash) {
-      await pool.execute(
-        'UPDATE users SET username = ?, name = ?, lastname = ?, email = ?, password_hash = ? WHERE id = ?',
-        [username, name, lastname, email, passwordHash, req.userId]
-      );
+      await pool.execute('UPDATE users SET username = ?, name = ?, lastname = ?, email = ?, password_hash = ? WHERE id = ?', [username, name, lastname, email, passwordHash, req.userId]);
     } else {
-      await pool.execute(
-        'UPDATE users SET username = ?, name = ?, lastname = ?, email = ? WHERE id = ?',
-        [username, name, lastname, email, req.userId]
-      );
+      await pool.execute('UPDATE users SET username = ?, name = ?, lastname = ?, email = ? WHERE id = ?', [username, name, lastname, email, req.userId]);
     }
 
     res.json({ account: { username, name, lastname, email } });
@@ -191,10 +185,7 @@ app.put('/api/auth/currency', requireLogin, async (req, res, next) => {
 
 app.get('/api/categories', requireLogin, async (req, res, next) => {
   try {
-    const [categories] = await pool.execute(
-      'SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY type, name',
-      [req.userId]
-    );
+    const [categories] = await pool.execute('SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY type, name', [req.userId]);
     res.json({ categories });
   } catch (error) {
     next(error);
@@ -268,6 +259,34 @@ app.delete('/api/categories/:id', requireLogin, async (req, res, next) => {
     next(error);
   } finally {
     connection.release();
+  }
+});
+
+app.get('/api/transactions', requireLogin, async (req, res, next) => {
+  const month = req.query.month;
+  if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    return res.status(400).json({ error: 'Month must use YYYY-MM format.' });
+  }
+
+  try {
+    const [transactions] = await pool.execute(
+      `SELECT t.id, t.title, t.type, t.amount,
+        DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
+        c.id AS category_id,
+        COALESCE(c.name, 'no category') AS category,
+        c.color AS category_color
+       FROM transactions t
+       LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id
+       WHERE t.user_id = ? AND DATE_FORMAT(t.transaction_date, '%Y-%m') = ?
+       ORDER BY t.transaction_date DESC, t.id DESC`,
+      [req.userId, month]
+    );
+    res.json({ transactions: transactions.map((transaction) => ({
+      ...transaction,
+      amount: Number(transaction.amount)
+    })) });
+  } catch (error) {
+    next(error);
   }
 });
 

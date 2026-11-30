@@ -24,7 +24,7 @@ export default function Sidebar({selected}) {
             <div id="dashboard-sidebar-menu" className={`sidebar-menu flex flex-col w-100 ${menuOpen ? 'open' : ''}`}>
                 <h3 className='no-select'>{t("sidebar.menu")}</h3>
                 <a href="/dashboard" className={linkClass('panel')} onClick={() => setMenuOpen(false)}><MdDashboard aria-hidden="true"/>{t("sidebar.desktop")}</a>
-                <a href="" className={linkClass('transactions')} onClick={() => setMenuOpen(false)}><MdReceiptLong aria-hidden="true"/>{t("sidebar.transactions")}</a>
+                <a href="/dashboard/transactions" className={linkClass('transactions')} onClick={() => setMenuOpen(false)}><MdReceiptLong aria-hidden="true"/>{t("sidebar.transactions")}</a>
                 <a href="/dashboard/categories" className={linkClass('categories')} onClick={() => setMenuOpen(false)}><MdCategory aria-hidden="true"/>{t("sidebar.categories")}</a>
                 <a href="" className={linkClass('budgets')} onClick={() => setMenuOpen(false)}><MdSavings aria-hidden="true"/>{t("sidebar.limits")}</a>
                 <a href="/dashboard/account" className={linkClass('account')} onClick={() => setMenuOpen(false)}><MdManageAccounts aria-hidden="true"/>{t("sidebar.account")}</a>

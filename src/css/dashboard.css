@@ -290,6 +290,104 @@
     border-radius: 4px;
 }
 
+.transactions-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.transactions-page .categories-heading h1 {
+    color: #303a33;
+}
+
+.transactions-month {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #68736a;
+    font-size: 14px;
+}
+
+.dashboard .transactions-month input {
+    width: auto;
+    min-width: 145px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: #fffefa;
+}
+
+.transactions-list {
+    width: calc(100% - 16px);
+    margin-right: 8px;
+    margin-left: 8px;
+}
+
+.transaction-entry, .transaction-main, .transaction-details {
+    display: flex;
+    align-items: center;
+}
+
+.transaction-entry {
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+    padding: 9px 4px;
+}
+
+.transaction-main {
+    min-width: 0;
+    gap: 12px;
+}
+
+.transaction-color {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 38px;
+    border-radius: 7px;
+}
+
+.transaction-description {
+    min-width: 0;
+}
+
+.transaction-description h2 {
+    overflow-wrap: anywhere;
+    color: #303a33;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.transaction-description p, .transaction-details time {
+    margin-top: 4px;
+    color: #788078;
+    font-size: 13px;
+}
+
+.transaction-details {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.transaction-details strong {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.transaction-details .income {
+    color: #37804a;
+}
+
+.transaction-details .expense {
+    color: #c14d4d;
+}
+
+.transactions-empty {
+    padding: 10px 4px;
+    color: #788078;
+}
+
 .dashboard .category-entry {
     align-items: center;
     justify-content: space-between;
@@ -521,5 +619,22 @@
 
     .account-card {
         padding: 17px;
+    }
+
+    .transactions-page .categories-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transaction-entry {
+        gap: 8px;
+    }
+
+    .transaction-description h2 {
+        font-size: 14px;
+    }
+
+    .transaction-details strong {
+        font-size: 13px;
     }
 }

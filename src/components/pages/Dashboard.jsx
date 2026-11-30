@@ -4,6 +4,7 @@ import Panel from '../dashboard/Panel';
 import Settings from '../dashboard/Settings';
 import Account from '../dashboard/Account';
 import Categories from "../dashboard/Categories.jsx";
+import Transactions from '../dashboard/Transactions.jsx';
 import ErrorPage from '../pages/ErrorPage';
 import {useContext} from "react";
 import {AuthContext} from "../../AuthContext.js";
@@ -16,6 +17,7 @@ export default function Dashboard({page = "panel"}) {
         switch (page) {
             case "panel": return <Panel/>
             case "categories": return <Categories/>
+            case "transactions": return <Transactions/>
             case "settings": return <Settings/>
             case "account": return <Account/>
         }
