@@ -117,7 +117,18 @@ INSERT INTO transactions (user_id, category_id, type, amount, transaction_date, 
 (1, 9, 'expense',  32900, '2026-11-14', 'Buty'),
 (1, 4, 'expense',  12000, '2026-11-16', 'Tankowanie samochodu'),
 (1, 2, 'income',   20000, '2026-11-18', 'Drobne zlecenie'),
-(1, 3, 'expense',  16700, '2026-11-20', 'Zakupy spożywcze');
+(1, 3, 'expense',  16700, '2026-11-21', 'Zakupy spożywcze'),
+(1, 4, 'expense',   3800, '2026-11-22', 'Bilet tramwajowy'),
+(1, 1, 'income',   80000, '2026-11-23', 'Premia'),
+(1, 7, 'expense',   8900, '2026-11-25', 'Leki'),
+(1, 3, 'expense',  18500, '2026-11-30', 'Zakupy spożywcze'),
+(1, 7, 'expense',   6500, '2026-12-01', 'Witaminy'),
+(1, 6, 'expense', 180000, '2026-12-02', 'Czynsz'),
+(1, 4, 'expense',  15700, '2026-11-04', 'Paliwo'),
+(1, 1, 'income',  520000, '2026-12-03', 'Wypłata'),
+(1, 7, 'expense',  22000, '2026-12-07', 'Wizyta u lekarza'),
+(1, 5, 'expense',  12900, '2026-12-03', 'Internet i telefon'),
+(1, 8, 'expense',   7500, '2026-12-09', 'Bilet do kina');
 
 INSERT INTO budgets (user_id, category_id, month, limit_amount) VALUES
 (1, 3, '2026-11-01', 150000),

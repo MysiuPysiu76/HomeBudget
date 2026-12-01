@@ -149,6 +149,13 @@
     "loadError": "Nie udało się pobrać transakcji.",
     "loginRequired": "Zaloguj się, aby zobaczyć transakcje."
   },
+  "yourData": {
+    "title": "Twoje dane",
+    "description": "Pobierz plik CSV zawierający Twoje kategorie i transakcje.",
+    "export": "Eksportuj do CSV",
+    "exporting": "Przygotowywanie pliku...",
+    "exportError": "Nie udało się wyeksportować danych."
+  },
   "error": {
     "404": {
       "title": "Kot błędu 404",

@@ -54,6 +54,7 @@ span {
     background: transparent;
     color: #f4f2f3;
     font: inherit;
+    transition-duration: .35s;
     cursor: pointer;
 }
 

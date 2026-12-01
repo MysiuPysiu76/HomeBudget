@@ -149,6 +149,13 @@
     "loadError": "Could not load transactions.",
     "loginRequired": "Log in to view your transactions."
   },
+  "yourData": {
+    "title": "Your data",
+    "description": "Download a CSV file containing your categories and transactions.",
+    "export": "Export to CSV",
+    "exporting": "Preparing file...",
+    "exportError": "Could not export your data."
+  },
   "error": {
     "404": {
       "title": "Error 404",

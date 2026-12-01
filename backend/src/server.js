@@ -67,6 +67,12 @@ function cleanString(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function csvValue(value) {
+  let text = value === null || value === undefined ? '' : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
 app.post('/api/auth/login', async (req, res, next) => {
   const body = req.body || {};
   const identity = cleanString(body.identity).toLowerCase();
@@ -183,6 +189,29 @@ app.put('/api/auth/currency', requireLogin, async (req, res, next) => {
   }
 });
 
+app.get('/api/export/csv', requireLogin, async (req, res, next) => {
+  try {
+    const [categories] = await pool.execute('SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY id', [req.userId]);
+    const [transactions] = await pool.execute(`SELECT t.id, t.category_id, t.type, t.amount, DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date, t.title, c.name AS category_name  FROM transactions t LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id WHERE t.user_id = ? ORDER BY t.transaction_date, t.id`, [req.userId]);
+    const rows = [['record_type', 'id', 'name', 'type', 'color', 'category_id', 'category_name', 'amount_grosze', 'transaction_date', 'description',]];
+
+    for (const category of categories) {
+      rows.push(['category', category.id, category.name, category.type, category.color, '', '', '', '', '']);
+    }
+
+    for (const transaction of transactions) {
+      rows.push(['transaction', transaction.id, '', transaction.type, '', transaction.category_id, transaction.category_name || '', transaction.amount, transaction.transaction_date, transaction.title,]);
+    }
+
+    const csv = '\uFEFF' + rows.map((row) => row.map(csvValue).join(',')).join('\r\n');
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="homebudget-data.csv"');
+    res.send(csv);
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get('/api/categories', requireLogin, async (req, res, next) => {
   try {
     const [categories] = await pool.execute('SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY type, name', [req.userId]);
@@ -198,7 +227,7 @@ app.post('/api/categories', requireLogin, async (req, res, next) => {
   const color = cleanString(req.body?.color);
 
   if (!name || name.length > 100 || !['income', 'expense'].includes(type) || !/^#[0-9a-fA-F]{6}$/.test(color)) {
-    return res.status(400).json({ error: 'Podaj poprawną nazwę, typ i kolor kategorii.' });
+    return res.status(400).json({ error: '' });
   }
 
   try {
@@ -206,7 +235,7 @@ app.post('/api/categories', requireLogin, async (req, res, next) => {
     res.status(201).json({id: result.insertId, name, type, color,});
   } catch (error) {
     if (error.code === 'ER_DUP_ENTRY') {
-      return res.status(409).json({ error: 'Masz już kategorię o tej nazwie i typie.' });
+      return res.status(409).json({ error: '' });
     }
     next(error);
   }

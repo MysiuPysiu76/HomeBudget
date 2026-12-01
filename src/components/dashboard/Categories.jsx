@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../AuthContext';
-import ErrorPage from '../pages/ErrorPage';
 import {useTranslation} from "react-i18next";
 import { MdDeleteOutline, MdEdit } from 'react-icons/md';
 import CategoryForm from '../CategoryForm.jsx';

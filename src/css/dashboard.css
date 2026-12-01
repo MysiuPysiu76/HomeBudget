@@ -388,6 +388,60 @@
     color: #788078;
 }
 
+.your-data-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.your-data-card {
+    width: min(100%, 560px);
+    padding: 24px;
+}
+
+.your-data-card h1 {
+    color: #303a33;
+    font-size: 25px;
+}
+
+.your-data-card > p {
+    margin-top: 10px;
+    color: #68736a;
+    line-height: 1.5;
+}
+
+.your-data-export {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #64766a;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.your-data-export:hover {
+    background: #77897d;
+}
+
+.your-data-export:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.your-data-export svg {
+    font-size: 20px;
+}
+
+.your-data-card .your-data-error {
+    color: #a13c32;
+    font-size: 14px;
+}
+
 .dashboard .category-entry {
     align-items: center;
     justify-content: space-between;

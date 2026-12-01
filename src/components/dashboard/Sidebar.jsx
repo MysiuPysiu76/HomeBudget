@@ -29,7 +29,7 @@ export default function Sidebar({selected}) {
                 <a href="" className={linkClass('budgets')} onClick={() => setMenuOpen(false)}><MdSavings aria-hidden="true"/>{t("sidebar.limits")}</a>
                 <a href="/dashboard/account" className={linkClass('account')} onClick={() => setMenuOpen(false)}><MdManageAccounts aria-hidden="true"/>{t("sidebar.account")}</a>
                 <a href="/dashboard/settings" className={linkClass('settings')} onClick={() => setMenuOpen(false)}><MdSettings aria-hidden="true"/>{t("sidebar.settings")}</a>
-                <a href="" className={linkClass('profile')} onClick={() => setMenuOpen(false)}><MdPerson aria-hidden="true"/>{t("sidebar.your-data")}</a>
+                <a href="/dashboard/data" className={linkClass('data')} onClick={() => setMenuOpen(false)}><MdPerson aria-hidden="true"/>{t("sidebar.your-data")}</a>
             </div>
             <div className="profile flex">
                 <img src="https://i.pravatar.cc/80?img=12" alt={t("sidebar.img")}/>
