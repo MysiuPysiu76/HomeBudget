@@ -147,7 +147,10 @@
     "empty": "There are no transactions for this month.",
     "noDescription": "No description",
     "loadError": "Could not load transactions.",
-    "loginRequired": "Log in to view your transactions."
+    "loginRequired": "Log in to view your transactions.",
+    "remove": "Delete transaction",
+    "confirmDelete": "Are you sure you want to delete “{{title}}”?",
+    "deleteError": "Could not delete the transaction."
   },
   "yourData": {
     "title": "Your data",

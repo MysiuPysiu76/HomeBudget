@@ -319,6 +319,22 @@ app.get('/api/transactions', requireLogin, async (req, res, next) => {
   }
 });
 
+app.delete('/api/transactions/:id', requireLogin, async (req, res, next) => {
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(400).json({error: 'Incorrect id'});
+  }
+
+  try {
+    const [result] = await pool.execute('DELETE FROM transactions WHERE id = ? AND user_id = ?', [req.params.id, req.userId]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({error: 'Transaction not found'});
+    }
+    res.sendStatus(204);
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get('/api/dashboard', requireLogin, async (req, res, next) => {
   const month = req.query.month;
   if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {

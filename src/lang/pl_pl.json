@@ -147,7 +147,10 @@
     "empty": "Brak transakcji w tym miesiącu.",
     "noDescription": "Bez opisu",
     "loadError": "Nie udało się pobrać transakcji.",
-    "loginRequired": "Zaloguj się, aby zobaczyć transakcje."
+    "loginRequired": "Zaloguj się, aby zobaczyć transakcje.",
+    "remove": "Usuń transakcję",
+    "confirmDelete": "Czy na pewno usunąć transakcję „{{title}}”?",
+    "deleteError": "Nie udało się usunąć transakcji."
   },
   "yourData": {
     "title": "Twoje dane",

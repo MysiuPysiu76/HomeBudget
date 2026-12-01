@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../AuthContext';
 import ErrorPage from '../pages/ErrorPage';
+import { MdDeleteOutline } from 'react-icons/md';
 
 function currentMonth() {
     const today = new Date();
@@ -15,6 +16,7 @@ export default function Transactions() {
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [deletingId, setDeletingId] = useState(null);
     const language = (i18n.resolvedLanguage || i18n.language).replace('_', '-');
 
     useEffect(() => {
@@ -50,6 +52,27 @@ export default function Transactions() {
             controller.abort();
         };
     }, [month, user, authLoading, t]);
+
+    async function removeTransaction(transaction) {
+        const title = transaction.title || t('transactions.noDescription');
+        if (!window.confirm(t('transactions.confirmDelete', { title }))) return;
+
+        setDeletingId(transaction.id);
+        setError('');
+        try {
+            const response = await fetch(`/api/transactions/${transaction.id}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+            const result = response.status === 204 ? {} : await response.json();
+            if (!response.ok) throw new Error(result.error || t('transactions.deleteError'));
+            setTransactions((current) => current.filter((item) => item.id !== transaction.id));
+        } catch (requestError) {
+            setError(requestError.message || t('transactions.deleteError'));
+        } finally {
+            setDeletingId(null);
+        }
+    }
 
     if (authLoading) return <p className="dashboard-message">{t('transactions.loading')}</p>;
     if (!user) return <ErrorPage title="Błąd 403" message={t('transactions.loginRequired')} />;
@@ -87,23 +110,25 @@ export default function Transactions() {
                             <div key={transaction.id}>
                                 <article className="transaction-entry">
                                     <div className="transaction-main">
-                                        <span
-                                            className="transaction-color"
-                                            style={{ backgroundColor: transaction.category_color || '#a5a59d' }}
-                                        />
+                                        <span className="transaction-color" style={{ backgroundColor: transaction.category_color || '#a5a59d' }}/>
                                         <div className="transaction-description">
                                             <h2>{transaction.title || t('transactions.noDescription')}</h2>
                                             <p>{t(transaction.category)}</p>
                                         </div>
                                     </div>
                                     <div className="transaction-details">
-                                        <time dateTime={transaction.transaction_date}>
-                                            {dateFormat.format(new Date(`${transaction.transaction_date}T12:00:00`))}
-                                        </time>
-                                        <strong className={income ? 'income' : 'expense'}>
-                                            {income ? '+' : '−'}{money.format(transaction.amount / 100)}
-                                        </strong>
+                                        <time dateTime={transaction.transaction_date}>{dateFormat.format(new Date(`${transaction.transaction_date}T12:00:00`))}</time>
+                                        <strong className={income ? 'income' : 'expense'}>{income ? '+' : '−'}{money.format(transaction.amount / 100)}</strong>
                                     </div>
+                                    <button
+                                        type="button"
+                                        className="transaction-remove"
+                                        onClick={() => removeTransaction(transaction)}
+                                        disabled={deletingId === transaction.id}
+                                        aria-label={t('transactions.remove')}
+                                        title={t('transactions.remove')}>
+                                        <MdDeleteOutline aria-hidden="true" />
+                                    </button>
                                 </article>
                                 {index < transactions.length - 1 && <hr className="category-divider" />}
                             </div>
