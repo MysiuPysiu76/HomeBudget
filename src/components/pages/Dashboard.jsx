@@ -9,6 +9,7 @@ import Data from '../dashboard/Data.jsx';
 import ErrorPage from '../pages/ErrorPage';
 import {useContext} from "react";
 import {AuthContext} from "../../AuthContext.js";
+import BudgetLimits from "../dashboard/BudgetLimits.jsx";
 
 export default function Dashboard({page = "panel"}) {
     const {user, loading} = useContext(AuthContext);
@@ -23,6 +24,7 @@ export default function Dashboard({page = "panel"}) {
             case "data": return <Data/>
             case "settings": return <Settings/>
             case "account": return <Account/>
+            case "limits": return <BudgetLimits/>
         }
     }
 
