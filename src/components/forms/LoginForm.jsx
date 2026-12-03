@@ -1,10 +1,10 @@
 
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AuthContext } from '../AuthContext.js';
+import { AuthContext } from '../../AuthContext.js';
 
-import Button from './Button';
-import InputBox from './InputBox';
+import Button from '../Button.jsx';
+import InputBox from '../InputBox.jsx';
 import {useTranslation} from "react-i18next";
 
 export default function LoginForm({ onError }) { 

@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../AuthContext';
 import {useTranslation} from "react-i18next";
 import { MdDeleteOutline, MdEdit } from 'react-icons/md';
-import CategoryForm from '../CategoryForm.jsx';
+import CategoryForm from '../forms/CategoryForm.jsx';
 
 export default function Categories() {
     const { user, loading: authLoading } = useContext(AuthContext);

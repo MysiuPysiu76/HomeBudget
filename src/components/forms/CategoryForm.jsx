@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import InputBox from './InputBox';
+import InputBox from '../InputBox.jsx';
 
 export default function CategoryForm({ category, onClose, onSave }) {
     const { t } = useTranslation();
