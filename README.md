@@ -12,7 +12,7 @@
 - Node.js and npm
 - MySQL server
 
-## Database setup
+## Database setup and Edit yourn .env file in backend dir to connect with your database server
 ```bash
 sudo mysql < db.sql
 ```
@@ -22,7 +22,7 @@ sudo mysql < db.sql
 openssl rand -hex 32
 ```
 
-## Start frontend and backend together
+## Start frontend and backend together in Linux
 ### Install packages:
 ```bash
 ./install.sh
@@ -32,3 +32,16 @@ openssl rand -hex 32
 ```bash
 ./start.sh
 ```
+
+## Start frontend and backend together in Windows
+### Install packages:
+```bat
+install.bat
+```
+
+### Run:
+```bat
+start.bat
+```
+
+The frontend and backend start in separate Command Prompt windows. Close those windows to stop the servers.

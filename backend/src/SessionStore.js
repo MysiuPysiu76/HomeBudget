@@ -58,7 +58,6 @@ class SessionStore extends session.Store {
       .then(() => callback(null))
       .catch(callback);
   }
-
 }
 
 module.exports = SessionStore;
