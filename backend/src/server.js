@@ -319,6 +319,15 @@ app.get('/api/transactions', requireLogin, async (req, res, next) => {
   }
 });
 
+app.get('/api/transactions/months', requireLogin, async (req, res, next) => {
+  try {
+    const [rows] = await pool.execute(`SELECT DISTINCT DATE_FORMAT(transaction_date, '%Y-%m') AS month FROM transactions WHERE user_id = ? ORDER BY month DESC`, [req.userId]);
+    res.json({ months: rows.map((row) => row.month) });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.delete('/api/transactions/:id', requireLogin, async (req, res, next) => {
   if (!/^\d+$/.test(req.params.id)) {
     return res.status(400).json({error: 'Incorrect id'});

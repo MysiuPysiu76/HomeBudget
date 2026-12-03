@@ -3,16 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../AuthContext';
 import ErrorPage from '../pages/ErrorPage';
 import { MdDeleteOutline } from 'react-icons/md';
-
-function currentMonth() {
-    const today = new Date();
-    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
-}
+import MonthChooser from './MonthChooser';
 
 export default function Transactions() {
     const { user, loading: authLoading } = useContext(AuthContext);
     const { t, i18n } = useTranslation();
-    const [month, setMonth] = useState(currentMonth);
+    const [months, setMonths] = useState([]);
+    const [monthsLoading, setMonthsLoading] = useState(true);
+    const [month, setMonth] = useState('');
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -21,6 +19,31 @@ export default function Transactions() {
 
     useEffect(() => {
         if (authLoading || !user) return;
+
+        fetch('/api/transactions/months', {credentials: 'include'})
+            .then(async (response) => {
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || t('transactions.loadError'));
+                if (!Array.isArray(result.months)) throw new Error(t('transactions.loadError'));
+                return result.months;
+            })
+            .then((availableMonths) => {
+                setMonths(availableMonths);
+                const today = new Date();
+                const preferredMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+                setMonth(availableMonths.includes(preferredMonth) ? preferredMonth : (availableMonths[0] || ''));
+            })
+            .catch((requestError) => setError(requestError.message))
+            .finally(() => setMonthsLoading(false));
+    }, [user, authLoading, t]);
+
+    useEffect(() => {
+        if (authLoading || !user || monthsLoading) return;
+        if (!month) {
+            setTransactions([]);
+            setLoading(false);
+            return;
+        }
 
         const controller = new AbortController();
         let active = true;
@@ -51,7 +74,7 @@ export default function Transactions() {
             active = false;
             controller.abort();
         };
-    }, [month, user, authLoading, t]);
+    }, [month, user, authLoading, monthsLoading, t]);
 
     async function removeTransaction(transaction) {
         const title = transaction.title || t('transactions.noDescription');
@@ -66,7 +89,13 @@ export default function Transactions() {
             });
             const result = response.status === 204 ? {} : await response.json();
             if (!response.ok) throw new Error(result.error || t('transactions.deleteError'));
-            setTransactions((current) => current.filter((item) => item.id !== transaction.id));
+            const remaining = transactions.filter((item) => item.id !== transaction.id);
+            setTransactions(remaining);
+            if (remaining.length === 0) {
+                const nextMonths = months.filter((availableMonth) => availableMonth !== month);
+                setMonths(nextMonths);
+                setMonth(nextMonths[0] || '');
+            }
         } catch (requestError) {
             setError(requestError.message || t('transactions.deleteError'));
         } finally {
@@ -91,10 +120,10 @@ export default function Transactions() {
         <div className="dashboard-panel transactions-page">
             <header className="categories-heading">
                 <h1>{t('transactions.title')}</h1>
-                <label className="transactions-month">
-                    <input type="month" value={month} onChange={(event) => setMonth(event.target.value)} />
-                </label>
+                <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
             </header>
+
+            {!monthsLoading && months.length === 0 && !error && (<p className="dashboard-message">{t('transactions.noMonths')}</p>)}
 
             {error && <p className="dashboard-error">{error}</p>}
 

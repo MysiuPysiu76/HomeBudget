@@ -143,6 +143,7 @@
   "transactions": {
     "title": "Transakcje",
     "month": "Miesiąc",
+    "noMonths": "Brak transakcji do wyświetlenia.",
     "loading": "Pobieranie transakcji...",
     "empty": "Brak transakcji w tym miesiącu.",
     "noDescription": "Bez opisu",

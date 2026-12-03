@@ -17,9 +17,9 @@
 }
 
 .dashboard-heading {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 10px;
     margin-bottom: 10px;
 }
@@ -36,11 +36,21 @@
     text-transform: capitalize;
 }
 
+.dashboard-heading > .card:first-child {
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+}
+
 .dashboard .today {
     color: #56655b;
     font-size: 15px;
     font-weight: 500;
     white-space: nowrap;
+}
+
+.dashboard-today-card {
+    justify-self: end;
 }
 
 .dashboard .summary-cards {
@@ -300,20 +310,59 @@
     color: #303a33;
 }
 
-.transactions-month {
+.transactions-page .categories-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.transactions-page .categories-heading .month-chooser-wrap {
+    grid-column: 2;
+}
+
+.month-chooser-wrap {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
+    width: 100%;
+    margin: 4px 0 16px;
+}
+
+.month-chooser-inline {
+    width: auto;
+    margin: 0;
+    justify-content: flex-end;
+}
+
+.month-chooser-label {
     color: #68736a;
     font-size: 14px;
 }
 
-.dashboard .transactions-month input {
-    width: auto;
-    min-width: 145px;
-    padding: 8px 10px;
+.dashboard .month-chooser {
+    width: min(100%, 260px);
+    min-width: 170px;
+    padding: 9px 12px;
+    border: 1px solid #d8d5cd;
     border-radius: 9px;
     background: #fffefa;
+    color: #354139;
+    font: inherit;
+}
+
+.month-chooser-inline .month-chooser {
+    width: 210px;
+}
+
+.dashboard .month-chooser:focus-visible {
+    border-color: #718574;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(113, 133, 116, 0.16);
+}
+
+.dashboard .month-chooser:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
 }
 
 .transactions-list {
@@ -710,8 +759,40 @@
     }
 
     .transactions-page .categories-heading {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-heading {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "title today" "month month";
+    }
+
+    .dashboard-heading > .card:first-child {
+        grid-area: title;
+    }
+
+    .dashboard-heading .month-chooser-wrap {
+        grid-area: month;
+        justify-self: center;
+    }
+
+    .dashboard-today-card {
+        grid-area: today;
+    }
+
+    .transactions-page .categories-heading {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .transactions-page .categories-heading .month-chooser-wrap {
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .month-chooser-inline .month-chooser {
+        width: 180px;
+        min-width: 150px;
     }
 
     .transaction-entry {

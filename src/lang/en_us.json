@@ -143,6 +143,7 @@
   "transactions": {
     "title": "Transactions",
     "month": "Month",
+    "noMonths": "There are no transactions to display.",
     "loading": "Loading transactions...",
     "empty": "There are no transactions for this month.",
     "noDescription": "No description",

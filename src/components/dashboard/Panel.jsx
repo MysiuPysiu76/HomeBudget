@@ -1,9 +1,19 @@
 import {useContext, useEffect, useState} from 'react';
 import {AuthContext} from '../../AuthContext';
+import {useTranslation} from 'react-i18next';
+import MonthChooser from './MonthChooser';
+
+function currentMonth() {
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+}
 
 export default function Panel() {
-    const {user, loading} = useContext(AuthContext);
-    const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
+    const {user} = useContext(AuthContext);
+    const {t, i18n} = useTranslation();
+    const [months, setMonths] = useState([]);
+    const [monthsLoading, setMonthsLoading] = useState(true);
+    const [month, setMonth] = useState('');
     const [data, setData] = useState(null);
     const [error, setError] = useState('');
 
@@ -12,7 +22,8 @@ export default function Panel() {
         currency: user?.currency?.toUpperCase() || 'PLN'
     });
 
-    const today = new Intl.DateTimeFormat('en-GB', {
+    const language = (i18n.resolvedLanguage || i18n.language).replace('_', '-');
+    const today = new Intl.DateTimeFormat(language, {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -24,7 +35,7 @@ export default function Panel() {
     }
 
     function getMonthName(month) {
-        return new Intl.DateTimeFormat('pl-PL', {
+        return new Intl.DateTimeFormat(language, {
             month: 'long',
             year: 'numeric'
         }).format(new Date(`${month}-01T12:00:00`));
@@ -38,18 +49,57 @@ export default function Panel() {
     useEffect(() => {
         if (!user) return;
 
-        fetch(`/api/dashboard?month=${month}`, {credentials: 'include'})
+        fetch('/api/transactions/months', {credentials: 'include'})
             .then(async (response) => {
                 const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Nie udalo sie pobrac danych');
-                return result;
-            }).then((result) => {
-            setData(result);
-            setError('');
-        }).catch((requestError) => setError(requestError.message));
-    }, [month, user]);
+                if (!response.ok) throw new Error(result.error || t('transactions.loadError'));
+                if (!Array.isArray(result.months)) throw new Error(t('transactions.loadError'));
+                return result.months;
+            })
+            .then((availableMonths) => {
+                setMonths(availableMonths);
+                const preferredMonth = currentMonth();
+                setMonth(availableMonths.includes(preferredMonth) ? preferredMonth : (availableMonths[0] || ''));
+                if (availableMonths.length === 0) setData(null);
+            })
+            .catch((requestError) => setError(requestError.message))
+            .finally(() => setMonthsLoading(false));
+    }, [user, t]);
 
-    if (loading) return <p className="dashboard-message">Sprawdzanie logowania...</p>;
+    useEffect(() => {
+        if (!user || !month) {
+            if (!month) setData(null);
+            return;
+        }
+
+        const controller = new AbortController();
+        let active = true;
+        setData(null);
+        setError('');
+
+        fetch(`/api/dashboard?month=${month}`, {
+            credentials: 'include',
+            signal: controller.signal,
+        })
+            .then(async (response) => {
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Unable to fetch data');
+                return result;
+            })
+            .then((result) => {
+                if (!active) return;
+                setData(result);
+                setError('');
+            })
+            .catch((requestError) => {
+                if (active && requestError.name !== 'AbortError') setError(requestError.message);
+            });
+
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, [month, user]);
 
     const incomeChange = data && getPercentChange(data.summary.income, data.summary.previousIncome);
     const expenseChange = data && getPercentChange(data.summary.expenses, data.summary.previousExpenses);
@@ -59,12 +109,17 @@ export default function Panel() {
             <div className="dashboard-heading flex space-beetwen-x center-y">
                 <div className='card'>
                     <p className="dashboard-eyebrow">Podsumowanie miesiaca</p>
-                    <h1>{getMonthName(month)}</h1>
+                    <h1>{month ? getMonthName(month) : t('transactions.noMonths')}</h1>
                 </div>
-                <div className='card'>
+                <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
+                <div className="card dashboard-today-card">
                     <h5 className='today'>{today}</h5>
                 </div>
             </div>
+
+            {!monthsLoading && months.length === 0 && !error && (
+                <p className="dashboard-message">{t('transactions.noMonths')}</p>
+            )}
 
             {error && <p className="dashboard-error">{error}</p>}
 
