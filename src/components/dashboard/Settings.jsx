@@ -2,9 +2,10 @@
 import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../AuthContext';
+import DangerButton from "../DangerButton.jsx";
 
 export default function Settings() {
-    const { user, setUser } = useContext(AuthContext);
+    const { user, setUser, logout } = useContext(AuthContext);
     const { t, i18n } = useTranslation();
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
@@ -66,6 +67,8 @@ export default function Settings() {
                 </div>
                 <p className="currency-note">{t("settings.currency.desc")}</p>
                 {error && <p className="currency-error" role="alert">{error}</p>}
+                <hr className="settings-divider w-100" />
+                <DangerButton text={t("auth.logout")} onClick={logout}/>
             </div>
         </div>
     );
