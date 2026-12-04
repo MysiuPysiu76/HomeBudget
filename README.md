@@ -19,7 +19,7 @@
 - MySQL server
 
 ## Note that correct completion your backend/.env is important to get full app experience.
-### DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, SESSION_SECRET variables are important to proper work
+##### DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, SESSION_SECRET variables are important to proper work
 
 ## Database setup and Edit yourn .env file in backend dir to connect with your database server
 ```bash

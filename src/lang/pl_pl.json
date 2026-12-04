@@ -177,7 +177,13 @@
     "description": "Pobierz plik CSV zawierający Twoje kategorie i transakcje.",
     "export": "Eksportuj do CSV",
     "exporting": "Przygotowywanie pliku...",
-    "exportError": "Nie udało się wyeksportować danych."
+    "exportError": "Nie udało się wyeksportować danych.",
+    "delete": "Trwale usuń swoje dane",
+    "delete-title": "Czy na pewno chcesz usunąć swoje dane? Tej operacji nie można cofnąć.",
+    "deleting": "Usuwanie danych...",
+    "deleteDone": "Dane zostały usunięte",
+    "deleteSuccess": "Usunięto transakcje, limity i kategorie.",
+    "deleteError": "Nie udało się usunąć danych."
   },
   "error": {
     "404": {

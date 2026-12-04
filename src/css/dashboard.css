@@ -501,6 +501,7 @@
 .your-data-export {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     margin-top: 20px;
     padding: 10px 15px;
@@ -527,6 +528,11 @@
 
 .your-data-card .your-data-error {
     color: #a13c32;
+    font-size: 14px;
+}
+
+.your-data-card .your-data-success {
+    color: #38734a;
     font-size: 14px;
 }
 
@@ -715,6 +721,10 @@
     background: #f8f7f3;
     color: #465248;
     cursor: pointer;
+}
+
+.dashboard-panel .data-title {
+    margin-top: 10px;
 }
 
 .categories-error button:hover {

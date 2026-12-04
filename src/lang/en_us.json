@@ -177,7 +177,13 @@
     "description": "Download a CSV file containing your categories and transactions.",
     "export": "Export to CSV",
     "exporting": "Preparing file...",
-    "exportError": "Could not export your data."
+    "exportError": "Could not export your data.",
+    "delete": "Permanently delete your data",
+    "delete-title": "Are you sure that you want to delete your data. This operation is unrecoverable and permanent.",
+    "deleting": "Deleting data...",
+    "deleteDone": "Data deleted",
+    "deleteSuccess": "Transactions, budgets, and categories have been deleted.",
+    "deleteError": "Could not delete your data."
   },
   "error": {
     "404": {

@@ -65,8 +65,15 @@ span {
 .danger-button {
     margin: 10px 8px;
     color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: red;
     text-decoration: none;
+}
+
+.danger-button-icon {
+    margin-right: 5px;
 }
 
 .danger-button:hover {

@@ -259,6 +259,29 @@ app.get('/api/export/csv', requireLogin, async (req, res, next) => {
     }
 });
 
+app.delete('/api/deleteAll', requireLogin, async (req, res, next) => {
+    const connection = await pool.getConnection();
+    let transactionStarted = false;
+
+    try {
+        await connection.beginTransaction();
+        transactionStarted = true;
+
+        await connection.execute('DELETE FROM transactions WHERE user_id = ?', [req.userId]);
+        await connection.execute('DELETE FROM budgets WHERE user_id = ?', [req.userId]);
+        await connection.execute('DELETE FROM categories WHERE user_id = ?', [req.userId]);
+
+        await connection.commit();
+        transactionStarted = false;
+        res.sendStatus(204);
+    } catch (error) {
+        if (transactionStarted) await connection.rollback();
+        next(error);
+    } finally {
+        connection.release();
+    }
+});
+
 app.get('/api/categories', requireLogin, async (req, res, next) => {
     try {
         const [categories] = await pool.execute('SELECT id, name, type, color FROM categories WHERE user_id = ? ORDER BY type, name', [req.userId]);
@@ -333,7 +356,8 @@ app.post('/api/transactions', requireLogin, async (req, res, next) => {
                 category_id: category.id,
                 category: category.name,
                 category_color: category.color,
-                type, amount,
+                type,
+                amount,
                 transaction_date: transactionDate,
                 title: title || null,
             }
