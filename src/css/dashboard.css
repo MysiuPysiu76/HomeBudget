@@ -319,6 +319,11 @@
     grid-column: 2;
 }
 
+.transactions-page .transaction-create {
+    grid-column: 3;
+    justify-self: end;
+}
+
 .month-chooser-wrap {
     display: flex;
     align-items: center;
@@ -786,6 +791,11 @@
     }
 
     .transactions-page .categories-heading .month-chooser-wrap {
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .transactions-page .transaction-create {
         grid-column: 1;
         justify-self: center;
     }

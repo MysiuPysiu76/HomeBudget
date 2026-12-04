@@ -147,7 +147,22 @@
   },
   "transactions": {
     "title": "Transactions",
+    "create": "Add transaction",
     "month": "Month",
+    "form": {
+      "addTitle": "Add transaction",
+      "type": "Type",
+      "category": "Category",
+      "loadingCategories": "Loading categories...",
+      "chooseCategory": "Choose a category",
+      "amount": "Amount",
+      "date": "Date",
+      "description": "Description (optional)",
+      "noCategories": "There are no categories for this type.",
+      "categoriesError": "Could not load categories.",
+      "saveError": "Could not add the transaction.",
+      "add": "Add"
+    },
     "loading": "Loading transactions...",
     "empty": "There are no transactions for this month.",
     "noDescription": "No description",

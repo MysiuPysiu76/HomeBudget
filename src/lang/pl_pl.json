@@ -147,7 +147,22 @@
   },
   "transactions": {
     "title": "Transakcje",
+    "create": "Dodaj transakcję",
     "month": "Miesiąc",
+    "form": {
+      "addTitle": "Dodaj transakcję",
+      "type": "Typ",
+      "category": "Kategoria",
+      "loadingCategories": "Ładowanie kategorii...",
+      "chooseCategory": "Wybierz kategorię",
+      "amount": "Kwota",
+      "date": "Data",
+      "description": "Opis (opcjonalnie)",
+      "noCategories": "Brak kategorii dla wybranego typu.",
+      "categoriesError": "Nie udało się pobrać kategorii.",
+      "saveError": "Nie udało się dodać transakcji.",
+      "add": "Dodaj"
+    },
     "loading": "Pobieranie transakcji...",
     "empty": "Brak transakcji w tym miesiącu.",
     "noDescription": "Bez opisu",

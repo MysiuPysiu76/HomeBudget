@@ -308,6 +308,41 @@ app.put('/api/categories/:id', requireLogin, async (req, res, next) => {
     }
 });
 
+app.post('/api/transactions', requireLogin, async (req, res, next) => {
+    const categoryId = Number(req.body?.categoryId);
+    const type = cleanString(req.body?.type);
+    const amount = Number(req.body?.amount);
+    const transactionDate = cleanString(req.body?.transactionDate);
+    const title = cleanString(req.body?.title);
+    const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(transactionDate) ? new Date(`${transactionDate}T00:00:00.000Z`) : null;
+
+    if (!Number.isSafeInteger(categoryId) || categoryId < 1 || !['income', 'expense'].includes(type) || !Number.isSafeInteger(amount) || amount < 1 || amount > 2147483647 || !parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== transactionDate || title.length > 500) {
+        return res.status(400).json({error: 'invalid_transaction'});
+    }
+
+    try {
+        const [categories] = await pool.execute('SELECT id, name, color FROM categories WHERE id = ? AND user_id = ? AND type = ? LIMIT 1', [categoryId, req.userId, type]);
+        const category = categories[0];
+        if (!category) return res.status(400).json({error: 'invalid_category'});
+
+        const [result] = await pool.execute('INSERT INTO transactions (user_id, category_id, type, amount, transaction_date, title) VALUES (?, ?, ?, ?, ?, ?)', [req.userId, categoryId, type, amount, transactionDate, title || null]);
+
+        res.status(201).json({
+            transaction: {
+                id: result.insertId,
+                category_id: category.id,
+                category: category.name,
+                category_color: category.color,
+                type, amount,
+                transaction_date: transactionDate,
+                title: title || null,
+            }
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.delete('/api/categories/:id', requireLogin, async (req, res, next) => {
     if (!/^\d+$/.test(req.params.id)) return res.status(400).json({error: 'Incorrect categoy id'});
 

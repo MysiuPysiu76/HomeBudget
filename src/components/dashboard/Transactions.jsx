@@ -1,13 +1,14 @@
-import { useContext, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { AuthContext } from '../../AuthContext';
+import {useContext, useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {AuthContext} from '../../AuthContext';
 import ErrorPage from '../pages/ErrorPage';
-import { MdDeleteOutline } from 'react-icons/md';
+import {MdDeleteOutline} from 'react-icons/md';
 import MonthChooser from './MonthChooser';
+import TransactionForm from '../forms/TransactionForm.jsx';
 
 export default function Transactions() {
-    const { user, loading: authLoading } = useContext(AuthContext);
-    const { t, i18n } = useTranslation();
+    const {user, loading: authLoading} = useContext(AuthContext);
+    const {t, i18n} = useTranslation();
     const [months, setMonths] = useState([]);
     const [monthsLoading, setMonthsLoading] = useState(true);
     const [month, setMonth] = useState('');
@@ -15,6 +16,7 @@ export default function Transactions() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [deletingId, setDeletingId] = useState(null);
+    const [formOpen, setFormOpen] = useState(false);
     const language = (i18n.resolvedLanguage || i18n.language).replace('_', '-');
 
     useEffect(() => {
@@ -51,8 +53,7 @@ export default function Transactions() {
         setError('');
 
         fetch(`/api/transactions?month=${month}`, {
-            credentials: 'include',
-            signal: controller.signal,
+            credentials: 'include', signal: controller.signal,
         })
             .then(async (response) => {
                 const result = await response.json();
@@ -78,14 +79,13 @@ export default function Transactions() {
 
     async function removeTransaction(transaction) {
         const title = transaction.title || t('transactions.noDescription');
-        if (!window.confirm(t('transactions.confirmDelete', { title }))) return;
+        if (!window.confirm(t('transactions.confirmDelete', {title}))) return;
 
         setDeletingId(transaction.id);
         setError('');
         try {
             const response = await fetch(`/api/transactions/${transaction.id}`, {
-                method: 'DELETE',
-                credentials: 'include',
+                method: 'DELETE', credentials: 'include',
             });
             const result = response.status === 204 ? {} : await response.json();
             if (!response.ok) throw new Error(result.error || t('transactions.deleteError'));
@@ -103,66 +103,75 @@ export default function Transactions() {
         }
     }
 
+    function saveTransaction(transaction) {
+        const transactionMonth = transaction.transaction_date.slice(0, 7);
+        setMonths((current) => [...new Set([...current, transactionMonth])].sort((a, b) => b.localeCompare(a)));
+        setError('');
+
+        if (transactionMonth === month) {
+            setTransactions((current) => [...current, transaction].sort((a, b) => b.transaction_date.localeCompare(a.transaction_date) || Number(b.id) - Number(a.id)));
+        } else {
+            setMonth(transactionMonth);
+        }
+    }
+
     if (authLoading) return <p className="dashboard-message">{t('transactions.loading')}</p>;
-    if (!user) return <ErrorPage title="Błąd 403" message={t('transactions.loginRequired')} />;
+    if (!user) return <ErrorPage title="Błąd 403" message={t('transactions.loginRequired')}/>;
 
     const money = new Intl.NumberFormat(language, {
-        style: 'currency',
-        currency: user.currency?.toUpperCase() || 'PLN',
+        style: 'currency', currency: user.currency?.toUpperCase() || 'PLN',
     });
     const dateFormat = new Intl.DateTimeFormat(language, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
+        day: 'numeric', month: 'short', year: 'numeric',
     });
 
-    return (
-        <div className="dashboard-panel transactions-page">
-            <header className="categories-heading">
-                <h1>{t('transactions.title')}</h1>
-                <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
-            </header>
+    return (<div className="dashboard-panel transactions-page">
+        <header className="categories-heading">
+            <h1>{t('transactions.title')}</h1>
+            <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline/>
+            <button type="button" className="btn link link-button add-btn no-select transaction-create"
+                    onClick={() => setFormOpen(true)}>
+                {t('transactions.create')}
+            </button>
+        </header>
 
-            {error && <p className="dashboard-error">{error}</p>}
+        {error && <p className="dashboard-error">{error}</p>}
 
-            <div className="list card transactions-list">
-                {loading ? (
-                    <p className="dashboard-message">{t('transactions.loading')}</p>
-                ) : error ? null : transactions.length === 0 ? (
-                    <p className="transactions-empty">{t('transactions.empty')}</p>
-                ) : (
-                    transactions.map((transaction, index) => {
-                        const income = transaction.type === 'income';
-                        return (
-                            <div key={transaction.id}>
-                                <article className="transaction-entry">
-                                    <div className="transaction-main">
-                                        <span className="transaction-color" style={{ backgroundColor: transaction.category_color || '#a5a59d' }}/>
-                                        <div className="transaction-description">
-                                            <h2>{transaction.title || t('transactions.noDescription')}</h2>
-                                            <p>{t(transaction.category)}</p>
-                                        </div>
-                                    </div>
-                                    <div className="transaction-details">
-                                        <time dateTime={transaction.transaction_date}>{dateFormat.format(new Date(`${transaction.transaction_date}T12:00:00`))}</time>
-                                        <strong className={income ? 'income' : 'expense'}>{income ? '+' : '−'}{money.format(transaction.amount / 100)}</strong>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className="transaction-remove"
-                                        onClick={() => removeTransaction(transaction)}
-                                        disabled={deletingId === transaction.id}
-                                        aria-label={t('transactions.remove')}
-                                        title={t('transactions.remove')}>
-                                        <MdDeleteOutline aria-hidden="true" />
-                                    </button>
-                                </article>
-                                {index < transactions.length - 1 && <hr className="category-divider" />}
+        <div className="list card transactions-list">
+            {loading ? (
+                <p className="dashboard-message">{t('transactions.loading')}</p>) : error ? null : transactions.length === 0 ? (
+                <p className="transactions-empty">{t('transactions.empty')}</p>) : (transactions.map((transaction, index) => {
+                const income = transaction.type === 'income';
+                return (<div key={transaction.id}>
+                    <article className="transaction-entry">
+                        <div className="transaction-main">
+                                        <span className="transaction-color"
+                                              style={{backgroundColor: transaction.category_color || '#a5a59d'}}/>
+                            <div className="transaction-description">
+                                <h2>{transaction.title || t('transactions.noDescription')}</h2>
+                                <p>{t(transaction.category)}</p>
                             </div>
-                        );
-                    })
-                )}
-            </div>
+                        </div>
+                        <div className="transaction-details">
+                            <time
+                                dateTime={transaction.transaction_date}>{dateFormat.format(new Date(`${transaction.transaction_date}T12:00:00`))}</time>
+                            <strong
+                                className={income ? 'income' : 'expense'}>{income ? '+' : '−'}{money.format(transaction.amount / 100)}</strong>
+                        </div>
+                        <button
+                            type="button"
+                            className="transaction-remove"
+                            onClick={() => removeTransaction(transaction)}
+                            disabled={deletingId === transaction.id}
+                            aria-label={t('transactions.remove')}
+                            title={t('transactions.remove')}>
+                            <MdDeleteOutline aria-hidden="true"/>
+                        </button>
+                    </article>
+                    {index < transactions.length - 1 && <hr className="category-divider"/>}
+                </div>);
+            }))}
         </div>
-    );
+        {formOpen && <TransactionForm onClose={() => setFormOpen(false)} onSave={saveTransaction}/>}
+    </div>);
 }

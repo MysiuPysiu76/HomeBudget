@@ -1,5 +1,5 @@
 
-export default function InputBox( {name, id, placeholder = "", type = "text", value = "", onChange = () => {}, required = false, minLength = 0, maxLength = 256, autoComplete }) {
+export default function InputBox( {name, id, placeholder = "", type = "text", value = "", onChange = () => {}, required = false, minLength = 0, maxLength = 256, min, max, step, autoComplete }) {
     return (
         <label className="flex flex-col">
             {name}
@@ -12,6 +12,9 @@ export default function InputBox( {name, id, placeholder = "", type = "text", va
                 required={required}
                 minLength={minLength}
                 maxLength={maxLength}
+                min={min}
+                max={max}
+                step={step}
                 autoComplete={autoComplete}/>
         </label>
     );
