@@ -22,7 +22,7 @@ sudo mysql < db.sql
 openssl rand -hex 32
 ```
 
-## Start frontend and backend together in Linux
+## Start frontend and backend together on Linux
 ### Install packages:
 ```bash
 ./install.sh
@@ -33,7 +33,7 @@ openssl rand -hex 32
 ./start.sh
 ```
 
-## Start frontend and backend together in Windows
+## Start frontend and backend together on Windows
 ### Install packages:
 ```bat
 install.bat

@@ -31,11 +31,16 @@
     },
     "error": {
       "unable-login": "Nie udało się zalogować",
+      "account-exists": "Konto z takim adresem e-mail lub loginem już istnieje.",
+      "invalid-data": "Sprawdź poprawność wpisanych danych.",
+      "password-short": "Hasło musi mieć co najmniej 8 znaków.",
+      "password-mismatch": "Hasła nie są takie same.",
       "server": "Nie można połączyć się z serwerem"
     },
     "logout": "Wyloguj się",
     "login": "Zaloguj się",
-    "register": "Zarejestruj się"
+    "register": "Zarejestruj się",
+    "registering": "Tworzenie konta..."
   },
   "sidebar": {
     "menu": "Menu",
@@ -143,7 +148,6 @@
   "transactions": {
     "title": "Transakcje",
     "month": "Miesiąc",
-    "noMonths": "Brak transakcji do wyświetlenia.",
     "loading": "Pobieranie transakcji...",
     "empty": "Brak transakcji w tym miesiącu.",
     "noDescription": "Bez opisu",

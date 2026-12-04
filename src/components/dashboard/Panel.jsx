@@ -109,17 +109,13 @@ export default function Panel() {
             <div className="dashboard-heading flex space-beetwen-x center-y">
                 <div className='card'>
                     <p className="dashboard-eyebrow">Podsumowanie miesiaca</p>
-                    <h1>{month ? getMonthName(month) : t('transactions.noMonths')}</h1>
+                    <h1>{month ? getMonthName(month) : '—'}</h1>
                 </div>
                 <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
                 <div className="card dashboard-today-card">
                     <h5 className='today'>{today}</h5>
                 </div>
             </div>
-
-            {!monthsLoading && months.length === 0 && !error && (
-                <p className="dashboard-message">{t('transactions.noMonths')}</p>
-            )}
 
             {error && <p className="dashboard-error">{error}</p>}
 

@@ -31,11 +31,16 @@
     },
     "error": {
       "unable-login": "Unable to login",
+      "account-exists": "An account with this email or username already exists.",
+      "invalid-data": "Check that the information you entered is valid.",
+      "password-short": "Password must be at least 8 characters long.",
+      "password-mismatch": "The passwords do not match.",
       "server": "Unable to connect with server"
     },
     "logout": "Logout",
     "login": "Login",
-    "register": "Register"
+    "register": "Register",
+    "registering": "Creating account..."
   },
   "sidebar": {
     "menu": "Menu",
@@ -143,7 +148,6 @@
   "transactions": {
     "title": "Transactions",
     "month": "Month",
-    "noMonths": "There are no transactions to display.",
     "loading": "Loading transactions...",
     "empty": "There are no transactions for this month.",
     "noDescription": "No description",

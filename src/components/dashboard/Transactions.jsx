@@ -123,8 +123,6 @@ export default function Transactions() {
                 <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
             </header>
 
-            {!monthsLoading && months.length === 0 && !error && (<p className="dashboard-message">{t('transactions.noMonths')}</p>)}
-
             {error && <p className="dashboard-error">{error}</p>}
 
             <div className="list card transactions-list">

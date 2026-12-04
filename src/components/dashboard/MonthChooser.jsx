@@ -20,7 +20,7 @@ export default function MonthChooser({ months, value, onChange, disabled = false
                 onChange={(event) => onChange(event.target.value)}
                 disabled={disabled || months.length === 0}>
                 {months.length === 0 ? (
-                    <option value="">{t('transactions.noMonths')}</option>
+                    <option value="">—</option>
                 ) : (
                     months.map((month) => (
                         <option key={month} value={month}>
