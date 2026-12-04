@@ -108,7 +108,7 @@ export default function Panel() {
         <div className="dashboard-panel">
             <div className="dashboard-heading flex space-beetwen-x center-y">
                 <div className='card'>
-                    <p className="dashboard-eyebrow">Podsumowanie miesiaca</p>
+                    <p className="dashboard-eyebrow">{t("panel.summary")}</p>
                     <h1>{month ? getMonthName(month) : '—'}</h1>
                 </div>
                 <MonthChooser months={months} value={month} onChange={setMonth} disabled={monthsLoading} inline />
@@ -123,19 +123,19 @@ export default function Panel() {
                 <>
                     <div className="summary-cards grid">
                         <article className="summary-card flex column card">
-                            <p>Przychody</p>
+                            <p>{t("panel.income")}</p>
                             <strong>{formatMoney(data.summary.income)}</strong>
-                            <small>{incomeChange === null ? 'Brak danych z poprzedniego miesiąca' : `${incomeChange >= 0 ? '+' : ''}${incomeChange.toFixed(1)}% względem poprzedniego miesiąca`}</small>
+                            <p>{incomeChange === null ? t("panel.no-data-previous") : `${incomeChange >= 0 ? '+' : ''}${incomeChange.toFixed(1)}% ` + t("panel.compared-to")}</p>
                         </article>
                         <article className="summary-card flex column card">
-                            <p>Wydatki</p>
+                            <p>{t("panel.expenses")}</p>
                             <strong>{formatMoney(data.summary.expenses)}</strong>
-                            <small>{expenseChange === null ? 'Brak danych z poprzedniego miesiąca' : `${expenseChange >= 0 ? '+' : ''}${expenseChange.toFixed(1)}% względem poprzedniego miesiąca`}</small>
+                            <p>{expenseChange === null ? t("panel.no-data-previous") : `${expenseChange >= 0 ? '+' : ''}${expenseChange.toFixed(1)}% ` + t("panel.compared-to")}</p>
                         </article>
                         <article className="summary-card flex column card">
-                            <p>Saldo</p>
+                            <p>{t("panel.balance")}</p>
                             <strong>{formatMoney(data.summary.income - data.summary.expenses)}</strong>
-                            <small>Pozostało po odjęciu wydatków</small>
+                            <p>{t("panel.afterExpenses")}</p>
                         </article>
                     </div>
                 </>

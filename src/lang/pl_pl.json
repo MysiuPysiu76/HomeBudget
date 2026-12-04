@@ -186,5 +186,14 @@
     },
     "img": "Kot obok komunikatu z kotem błędu 404",
     "back": "Powrót do strony głównej"
+  },
+  "panel": {
+    "summary": "Podsumowanie miesiaca",
+    "income": "Przychody",
+    "expenses": "Wydatki",
+    "balance": "Saldo",
+    "no-data-previous": "Brak danych z poprzedniego miesiąca",
+    "afterExpenses": "Pozostało po odjęciu wydatków",
+    "compared-to": "względem poprzedniego miesiąca"
   }
 }

@@ -186,5 +186,14 @@
     },
     "img": "Kot obok komunikatu o błędzie 404, na którym również widnieje kot",
     "back": "Go to main page"
+  },
+  "panel": {
+    "summary": "Month Summary",
+    "income": "Income",
+    "expenses": "Expenses",
+    "balance": "Balance",
+    "compared-to": "compared to the previous month",
+    "no-data-previous": "No data from the previous month",
+    "afterExpenses": "Remaining after deducting expenses"
   }
 }
