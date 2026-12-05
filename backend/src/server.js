@@ -430,7 +430,7 @@ app.get('/api/transactions', requireLogin, async (req, res, next) => {
                                                           t.amount,
                                                           DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
                                                           c.id                                        AS category_id,
-                                                          COALESCE(c.name, 'no category')             AS category,
+                                                          COALESCE(c.name, 'categories.names.no_category') AS category,
                                                           c.color                                     AS category_color
                                                    FROM transactions t
                                                             LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id
@@ -494,7 +494,7 @@ app.get('/api/dashboard', requireLogin, async (req, res, next) => {
                                                           t.amount,
                                                           DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
                                                           DATE_FORMAT(t.transaction_date, '%Y-%m') AS month,
-        c.id AS category_id, COALESCE(c.name, 'No category') AS category, c.color
+        c.id AS category_id, COALESCE(c.name, 'categories.names.no_category') AS category, c.color
                                                    FROM transactions t
                                                        LEFT JOIN categories c
                                                    ON c.id = t.category_id AND c.user_id = t.user_id

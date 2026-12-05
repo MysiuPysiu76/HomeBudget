@@ -1,16 +1,16 @@
-import { useContext, useEffect, useState } from 'react';
-import { AuthContext } from '../../AuthContext';
+import {useContext, useEffect, useState} from 'react';
+import {AuthContext} from '../../AuthContext';
 import {useTranslation} from "react-i18next";
-import { MdDeleteOutline, MdEdit } from 'react-icons/md';
-import CategoryForm from '../forms/CategoryForm.jsx';
+import CategoryForm from './forms/CategoryForm.jsx';
+import CategoryEntry from "./entries/CategoryEntry.jsx";
 
 export default function Categories() {
-    const { user, loading: authLoading } = useContext(AuthContext);
+    const {user, loading: authLoading} = useContext(AuthContext);
     const [categories, setCategories] = useState([]);
     const [error, setError] = useState('');
     const [formOpen, setFormOpen] = useState(false);
     const [editingCategory, setEditingCategory] = useState(null);
-    const { t } = useTranslation();
+    const {t} = useTranslation();
 
     function openNewCategoryForm() {
         setEditingCategory(null);
@@ -25,9 +25,7 @@ export default function Categories() {
     function saveCategory(category) {
         setCategories((current) => {
             const exists = current.some((item) => item.id === category.id);
-            const updated = exists
-                ? current.map((item) => item.id === category.id ? { ...item, ...category } : item)
-                : [...current, category];
+            const updated = exists ? current.map((item) => item.id === category.id ? {...item, ...category} : item) : [...current, category];
             return updated.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
         });
         setFormOpen(false);
@@ -35,48 +33,26 @@ export default function Categories() {
         setError('');
     }
 
-    async function removeCategory(category) {
-        try {
-            const response = await fetch(`/api/categories/${category.id}`, {
-                method: 'DELETE',
-                credentials: 'include',
-            });
-            const result = response.status === 204 ? {} : await response.json();
-            if (!response.ok) throw new Error(result.error || 'Error while removing category');
-
-            setCategories((current) => current.filter((item) => item.id !== category.id));
-            setError('');
-        } catch (requestError) {
-            setError(requestError.message);
-        }
-    }
-
     useEffect(() => {
         if (authLoading) return;
-        if (!user) {
-            return;
-        }
+        if (!user) return;
 
         const controller = new AbortController();
         let active = true;
         const timeout = setTimeout(() => controller.abort(), 10000);
-        setError('');
 
-        fetch('/api/categories', { credentials: 'include', signal: controller.signal })
+        fetch('/api/categories', {credentials: 'include', signal: controller.signal})
             .then(async (response) => {
                 const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Error while fetchn categories');
+                if (!response.ok) throw new Error(result.error || t("error.fetch"));
                 if (!Array.isArray(result.categories)) throw new Error('Incorrect data');
                 return result;
-            })
-            .then((result) => {
+            }).then((result) => {
                 if (active) setCategories(result.categories);
-            })
-            .catch((requestError) => {
+            }).catch((requestError) => {
                 if (!active) return;
                 setError(requestError.name === 'AbortError' ? 'Backend error' : requestError.message);
-            })
-            .finally(() => {
+            }).finally(() => {
                 clearTimeout(timeout);
             });
 
@@ -87,50 +63,25 @@ export default function Categories() {
         };
     }, [user, authLoading]);
 
-    return (
-        <div className="dashboard-panel categories-page">
-            <header className="categories-heading">
-                <h1>{t("categories.your")}</h1>
-                <button type="button" className="btn link link-button add-btn no-select" onClick={openNewCategoryForm}>
-                    {t("categories.create")}
-                </button>
-            </header>
-            {error && (
-                <div className="categories-error">
-                    <p className="dashboard-error">{error}</p>
-                </div>
-            )}
-            <div className="w-100 flex center-x">
-                <div className="list card">
-                    {
-                        categories.length === 0 ? <p>{t("categories.empty")}</p> :
+    return (<div className="dashboard-panel categories-page">
+        <header className="categories-heading">
+            <h1>{t("categories.your")}</h1>
+            <button type="button" className="btn link link-button add-btn no-select" onClick={openNewCategoryForm}>{t("categories.create")}</button>
+        </header>
+        {error && (<div className="categories-error">
+            <p className="dashboard-error">{error}</p>
+        </div>)}
+        <div className="w-100 flex center-x">
+            <div className="list card">
+                {categories.length === 0 ? <p>{t("categories.empty")}</p> : <div>
+                    {categories.map((c, index) =>
                         <div>
-                            {
-                                categories.map((category, index) => (
-                                    <div key={category.id}>
-                                        <div className="category-entry w-100 flex row">
-                                            <div className="category-info flex row">
-                                                <div className="color-box" style={{ background: category.color }} />
-                                                <p className="title">{t(category.name)}</p>
-                                            </div>
-                                            <div className="category-actions flex row">
-                                                <button type="button" className="category-action edit" onClick={() => openEditCategoryForm(category)} aria-label={t('categories.edit')} title={t('categories.edit')}>
-                                                    <MdEdit aria-hidden="true" />
-                                                </button>
-                                                <button type="button" className="category-action remove" onClick={() => removeCategory(category)} aria-label={t('categories.remove')} title={t('categories.remove')}>
-                                                    <MdDeleteOutline aria-hidden="true" />
-                                                </button>
-                                            </div>
-                                        </div>
-                                        {index < categories.length - 1 && <hr className="category-divider" />}
-                                    </div>
-                                ))
-                            }
-                        </div>
-                    }
-                </div>
+                            <CategoryEntry key={c.id} category={c} setError={setError} updateCategories={setCategories} openEdit={openEditCategoryForm}/>
+                            {index < categories.length - 1 && <hr className="category-divider"/>}
+                    </div>)}
+                </div>}
             </div>
-            {formOpen && <CategoryForm category={editingCategory} onClose={() => setFormOpen(false)} onSave={saveCategory} />}
         </div>
-    );
+        {formOpen && <CategoryForm category={editingCategory} onClose={() => setFormOpen(false)} onSave={saveCategory}/>}
+    </div>);
 }

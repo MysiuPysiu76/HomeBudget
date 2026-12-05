@@ -139,6 +139,7 @@
       "saveError": "Could not save the category."
     },
     "names": {
+      "no_category": "No category",
       "food": "Food",
       "income": "Income",
       "additional_income": "Additional income",
@@ -196,7 +197,8 @@
       "message": "Page not found"
     },
     "img": "Kot obok komunikatu o błędzie 404, na którym również widnieje kot",
-    "back": "Go to main page"
+    "back": "Go to main page",
+    "fetch": "Error while fetching data"
   },
   "panel": {
     "summary": "Month Summary",

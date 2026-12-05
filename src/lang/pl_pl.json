@@ -139,6 +139,7 @@
       "saveError": "Nie udało się zapisać kategorii."
     },
     "names": {
+      "no_category": "Bez kategorii",
       "food": "Jedzenie",
       "income": "Przychód",
       "additional_income": "Dodatkowy przychód",
@@ -196,7 +197,8 @@
       "message": "Nie znaleziono tej strony"
     },
     "img": "Kot obok komunikatu z kotem błędu 404",
-    "back": "Powrót do strony głównej"
+    "back": "Powrót do strony głównej",
+    "fetch": "Błąd podczas pobierania danych"
   },
   "panel": {
     "summary": "Podsumowanie miesiaca",
