@@ -31,6 +31,7 @@
     },
     "error": {
       "unable-login": "Unable to login",
+      "account-disabled": "This account has been disabled and cannot be used to log in.",
       "account-exists": "An account with this email or username already exists.",
       "invalid-data": "Check that the information you entered is valid.",
       "password-short": "Password must be at least 8 characters long.",
@@ -61,7 +62,11 @@
     "saving": "Saving...",
     "saved": "Account details saved.",
     "loadError": "Could not load account details.",
-    "saveError": "Could not save account details."
+    "saveError": "Could not save account details.",
+    "delete": "Delete your account",
+    "delete-title": "Are you sure you want to delete your account? This action cannot be undone.",
+    "deleteError": "Could not delete the account.",
+    "deleteSuccess": "The account was deleted."
   },
   "settings": {
     "language": "Language",

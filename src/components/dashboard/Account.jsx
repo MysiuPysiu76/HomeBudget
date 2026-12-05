@@ -1,11 +1,14 @@
 import {useContext, useEffect, useState} from 'react';
+import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {AuthContext} from '../../AuthContext';
 import InputBox from '../InputBox';
+import DangerButton from "../DangerButton.jsx";
 
 const emptyAccount = {username: '', name: '', lastname: '', email: ''};
 
 export default function Account() {
+    const navigate = useNavigate();
     const {setUser} = useContext(AuthContext);
     const {t} = useTranslation();
     const [account, setAccount] = useState(emptyAccount);
@@ -60,6 +63,23 @@ export default function Account() {
             setError(requestError.message);
         } finally {
             setSaving(false);
+        }
+    }
+
+    async function deleteAccount() {
+        if (!window.confirm(t('account.delete-title'))) return;
+
+        setError('');
+        setSuccess('');
+        try {
+            const response = await fetch('/api/deleteAccount', {method: 'DELETE', credentials: 'include'});
+            if (!response.ok) throw new Error(t('account.deleteError'));
+
+            setSuccess(t('account.deleteSuccess'));
+            setUser(null);
+            navigate('/', {replace: true});
+        } catch {
+            setError(t('account.deleteError'));
         }
     }
 
@@ -123,7 +143,8 @@ export default function Account() {
 
                     {error && <p className="account-error" role="alert">{error}</p>}
                     {success && <p className="account-success" role="status">{success}</p>}
-                    <button className="account-save" type="submit" disabled={saving}>{saving ? t('account.saving') : t('account.save')}</button>
+                    <button className="account-save w-100" type="submit" disabled={saving}>{saving ? t('account.saving') : t('account.save')}</button>
+                    <DangerButton text={t("account.delete")} onClick={deleteAccount} />
                 </form>
             </section>
         </div>

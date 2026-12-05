@@ -31,6 +31,7 @@
     },
     "error": {
       "unable-login": "Nie udało się zalogować",
+      "account-disabled": "To konto zostało wyłączone i nie można się na nie zalogować.",
       "account-exists": "Konto z takim adresem e-mail lub loginem już istnieje.",
       "invalid-data": "Sprawdź poprawność wpisanych danych.",
       "password-short": "Hasło musi mieć co najmniej 8 znaków.",
@@ -61,7 +62,11 @@
     "saving": "Zapisywanie...",
     "saved": "Dane konta zostały zapisane.",
     "loadError": "Nie udało się pobrać danych konta.",
-    "saveError": "Nie udało się zapisać danych konta."
+    "saveError": "Nie udało się zapisać danych konta.",
+    "delete": "Usuń konto",
+    "delete-title": "Czy na pewno chcesz usunąć konto? Tej operacji nie można cofnąć.",
+    "deleteError": "Nie udało się usunąć konta.",
+    "deleteSuccess": "Konto zostało usunięte."
   },
   "settings": {
     "language": "Język",

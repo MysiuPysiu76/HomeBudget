@@ -120,11 +120,12 @@ app.post('/api/auth/login', async (req, res, next) => {
     const password = body.password;
 
     try {
-        const [users] = await pool.execute('SELECT id, name, lastname, username, email, password_hash, currency FROM users WHERE email = ? OR username = ? LIMIT 1', [identity, identity]);
+        const [users] = await pool.execute('SELECT id, name, lastname, username, email, password_hash, currency, disabled FROM users WHERE email = ? OR username = ? LIMIT 1', [identity, identity]);
         const user = users[0];
         if (!user || !(await bcrypt.compare(password, user.password_hash))) {
             return res.status(401).json({error: 'Incorrect login or password'});
         }
+        if (user.disabled) return res.status(403).json({error: 'account_disabled'});
 
         await pool.execute('UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?', [user.id]);
         await startUserSession(req, user.id);
@@ -136,8 +137,8 @@ app.post('/api/auth/login', async (req, res, next) => {
 
 app.get('/api/auth/me', requireLogin, async (req, res, next) => {
     try {
-        const [users] = await pool.execute('SELECT name, lastname, currency FROM users WHERE id = ? LIMIT 1', [req.userId]);
-        if (!users[0]) {
+        const [users] = await pool.execute('SELECT name, lastname, currency, disabled FROM users WHERE id = ? LIMIT 1', [req.userId]);
+        if (!users[0] || users[0].disabled) {
             return req.session.destroy(() => res.status(401).json({error: 'Session expired'}));
         }
         res.json({user: publicUser(users[0])});
@@ -260,6 +261,14 @@ app.get('/api/export/csv', requireLogin, async (req, res, next) => {
 });
 
 app.delete('/api/deleteAll', requireLogin, async (req, res, next) => {
+    return deleteUserData(req, res, next);
+});
+
+app.delete('/api/deleteAccount', requireLogin, async (req, res, next) => {
+    return deleteUserData(req, res, next, true);
+});
+
+async function deleteUserData(req, res, next, disableAccount = false) {
     const connection = await pool.getConnection();
     let transactionStarted = false;
 
@@ -270,9 +279,20 @@ app.delete('/api/deleteAll', requireLogin, async (req, res, next) => {
         await connection.execute('DELETE FROM transactions WHERE user_id = ?', [req.userId]);
         await connection.execute('DELETE FROM budgets WHERE user_id = ?', [req.userId]);
         await connection.execute('DELETE FROM categories WHERE user_id = ?', [req.userId]);
+        if (disableAccount) {
+            await connection.execute('UPDATE users SET disabled = TRUE WHERE id = ?', [req.userId]);
+        }
 
         await connection.commit();
         transactionStarted = false;
+
+        if (disableAccount) {
+            return req.session.destroy((error) => {
+                if (error) return next(error);
+                res.clearCookie('homebudget.sid');
+                res.sendStatus(204);
+            });
+        }
         res.sendStatus(204);
     } catch (error) {
         if (transactionStarted) await connection.rollback();
@@ -280,7 +300,7 @@ app.delete('/api/deleteAll', requireLogin, async (req, res, next) => {
     } finally {
         connection.release();
     }
-});
+}
 
 app.get('/api/categories', requireLogin, async (req, res, next) => {
     try {

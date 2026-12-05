@@ -17,7 +17,8 @@ CREATE TABLE users (
     username VARCHAR(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
     email VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    currency CHAR(3) NOT NULL DEFAULT 'pln'
+    currency CHAR(3) NOT NULL DEFAULT 'pln',
+    disabled BOOLEAN NOT NULL DEFAULT FALSE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE categories (
@@ -56,6 +57,7 @@ CREATE TABLE IF NOT EXISTS budgets (
   month DATE NOT NULL,
   limit_amount INT NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  disabled BOOLEAN DEFAULT FALSE,
   UNIQUE KEY uq_budgets_user_category_month (user_id, category_id, month),
   CONSTRAINT chk_budgets_positive_limit CHECK (limit_amount > 0),
   CONSTRAINT fk_budgets_user

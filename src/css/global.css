@@ -63,9 +63,10 @@ span {
 }
 
 .danger-button {
-    margin: 10px 8px;
+    margin: 12px 0;
     color: white;
     display: flex;
+    padding: 12px;
     justify-content: center;
     align-items: center;
     background-color: red;

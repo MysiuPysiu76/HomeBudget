@@ -26,7 +26,10 @@ export default function LoginForm({ onError }) {
         body: JSON.stringify({ identity, password }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || t("auth.error.unable-login"));
+      if (!response.ok) {
+        const message = data.error === 'account_disabled' ? t('auth.error.account-disabled') : data.error || t('auth.error.unable-login');
+        throw new Error(message);
+      }
 
       setUser(data.user);
       navigate('/dashboard');

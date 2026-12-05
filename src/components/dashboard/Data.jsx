@@ -46,9 +46,7 @@ export default function Data() {
         setError('');
         setSuccess('');
         try {
-            const response = await fetch('/api/deleteAll', {
-                method: 'DELETE', credentials: 'include',
-            });
+            const response = await fetch('/api/deleteAll', {method: 'DELETE', credentials: 'include'});
             if (!response.ok) throw new Error(t('yourData.deleteError'));
 
             setDeleted(true);
