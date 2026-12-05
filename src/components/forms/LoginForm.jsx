@@ -29,7 +29,7 @@ export default function LoginForm({ onError }) {
       if (!response.ok) throw new Error(data.error || t("auth.error.unable-login"));
 
       setUser(data.user);
-      navigate('/');
+      navigate('/dashboard');
     } catch (error) {
       onError(error.message || t("auth.error.server"));
     }
