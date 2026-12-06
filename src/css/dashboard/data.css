@@ -1,0 +1,15 @@
+
+.your-data-card {
+    width: min(100%, 560px);
+}
+
+.your-data-card h1 {
+    color: #303a33;
+    font-size: 25px;
+}
+
+.your-data-card > p {
+    margin-top: 10px;
+    color: #68736a;
+    line-height: 1.5;
+}

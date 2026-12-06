@@ -32,13 +32,13 @@ export default function CategoryForm({category, onClose, onSave}) {
         }
     }
 
-    return (<div className="category-modal-backdrop" onMouseDown={(event) => {
+    return (<div className="category-modal-backdrop flex center-x center-y" onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
     }}>
         <section className="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-form-title">
             <h2 id="category-form-title">{category ? t('categories.form.editTitle') : t('categories.form.addTitle')}</h2>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="flex column">
                 <InputBox
                     name={t('categories.form.name')}
                     id="category-name"
@@ -69,7 +69,7 @@ export default function CategoryForm({category, onClose, onSave}) {
 
                 {error && <p className="category-form-error" role="alert">{error}</p>}
 
-                <div className="category-form-actions">
+                <div className="category-form-actions flex">
                     <button type="button" className="category-cancel" onClick={onClose} disabled={saving}>{t('categories.form.cancel')}</button>
                     <button type="submit" className="category-save" disabled={saving}>{saving ? t('categories.form.saving') : t('categories.form.save')}</button>
                 </div>

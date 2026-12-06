@@ -1,0 +1,74 @@
+
+.link-button {
+    color: #f4f2f3;
+    background: transparent;
+}
+
+.link-button, .danger-button {
+    padding: 9px 14px;
+    border: 1px solid rgba(244, 242, 243, 0.65);
+    border-radius: 10px;
+    font: inherit;
+    text-align: center;
+    transition-duration: .35s;
+    cursor: pointer;
+}
+
+.danger-button {
+    margin: 12px 0;
+    color: white;
+    display: flex;
+    padding: 12px;
+    justify-content: center;
+    align-items: center;
+    background-color: red;
+    text-decoration: none;
+}
+
+.danger-button-icon {
+    margin-right: 5px;
+}
+
+.danger-button:hover {
+    background-color: #ed0202;
+}
+
+.btn-normal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    user-select: none;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #64766a;
+    color: #fff;
+    font: inherit;
+    transition-duration: .35s;
+    cursor: pointer;
+}
+
+.btn-normal:hover {
+    background: #77897d;
+}
+
+.btn-normal:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.link-button:hover {
+    background: rgba(244, 242, 243, 0.12);
+}
+
+.error {
+    color: #a13c32;
+    font-size: 14px;
+}
+
+.success {
+    color: #38734a;
+    font-size: 14px;
+}

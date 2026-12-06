@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {MdDeleteOutline, MdDownload} from 'react-icons/md';
 import DangerButton from "../DangerButton.jsx";
+import '../../css/dashboard/data.css';
 
 export default function Data() {
     const {t} = useTranslation();
@@ -58,18 +59,19 @@ export default function Data() {
         }
     }
 
-    return (<div className="dashboard-panel your-data-page">
-        <section className="your-data-card card flex center-x center-y column">
-            <h1 className="data-title">{t('yourData.title')}</h1>
-            <p className="text-center">{t('yourData.description')}</p>
-            <button type="button" className="your-data-export w-100 text-center no-select" onClick={downloadCsv} disabled={loading || deleting}><MdDownload aria-hidden="true"/>{loading ? t('yourData.exporting') : t('yourData.export')}</button>
-            {error && <p className="your-data-error" role="alert">{error}</p>}
-            {success && <p className="your-data-success" role="status">{success}</p>}
-            <DangerButton
-                text={deleting ? t('yourData.deleting') : deleted ? t('yourData.deleteDone') : t('yourData.delete')}
-                icon={MdDeleteOutline}
-                onClick={deleteData}
-                disabled={deleting || loading || deleted}/>
-        </section>
-    </div>);
+    return (
+        <div className="dashboard-panel flex center-x center-y">
+            <section className="your-data-card box flex center-x center-y column">
+                <h1 className="data-title">{t('yourData.title')}</h1>
+                <p className="text-center">{t('yourData.description')}</p>
+                <button type="button" className="btn-normal w-100" onClick={downloadCsv} disabled={loading || deleting}><MdDownload aria-hidden="true"/>{loading ? t('yourData.exporting') : t('yourData.export')}</button>
+                {error && <p className="error" role="alert">{error}</p>}
+                {success && <p className="your-data-success" role="status">{success}</p>}
+                <DangerButton
+                    text={deleting ? t('yourData.deleting') : deleted ? t('yourData.deleteDone') : t('yourData.delete')}
+                    icon={MdDeleteOutline}
+                    onClick={deleteData}
+                    disabled={deleting || loading || deleted}/>
+            </section>
+        </div>);
 }

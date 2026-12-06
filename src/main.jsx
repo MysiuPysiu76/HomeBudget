@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './AuthProvider.jsx'
 import './css/auth.css'
 import './css/global.css'
+import './css/controls.css'
 import App from './App.jsx'
 import './i18n';
 
